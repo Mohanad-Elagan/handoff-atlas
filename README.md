@@ -132,9 +132,9 @@ Planned quantitative modules (illustrated as "planned/future" in-app; **not yet 
 
 ## Demo mode (no Supabase required)
 
-The app is **public-demo-safe**: if no Supabase environment variables are present, it automatically runs in **Synthetic Demo Mode** instead of crashing or attempting any network calls.
+The app is **public-demo-safe**: if Supabase environment variables are missing — **or are left as empty/placeholder values** (e.g. copied straight from `.env.example`) — it automatically runs in **Synthetic Demo Mode** instead of crashing or attempting any network calls.
 
-- When credentials are missing, a built-in **in-memory synthetic cohort** (deterministically generated and scored with the same rule-based engine) is served through a drop-in stand-in for the Supabase client. No real database is contacted.
+- When credentials are missing or look like placeholders, a built-in **in-memory synthetic cohort** (deterministically generated and scored with the same rule-based engine) is served through a drop-in stand-in for the Supabase client. No real database is contacted.
 - A **"Synthetic Demo Mode" banner** and a header indicator are shown on every page so it is always clear that the data is synthetic.
 - In-session interactions (adding a clinician note, marking a follow-up complete, submitting a check-in) work against the in-memory store, so the demo is fully clickable. Changes reset on reload.
 - This means you can deploy the app as a **public portfolio demo with no secrets configured at all**.

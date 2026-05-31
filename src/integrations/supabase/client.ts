@@ -18,15 +18,32 @@ function getSupabaseConfig() {
   return { url, key };
 }
 
-// Public demo mode: when Supabase credentials are absent the app runs entirely
-// on built-in synthetic data and makes no real network calls.
+// A value counts as "real" only if it's present and not an obvious placeholder.
+// This keeps the public demo safe even when .env contains empty or dummy values
+// (e.g. copied straight from .env.example) — we never attempt a doomed network call.
+const PLACEHOLDER = /your[-_]?(supabase|project)|placeholder|changeme|paste[-_]?your|<[^>]+>/i;
+
+function isRealUrl(value: string | undefined): boolean {
+  if (!value) return false;
+  if (!/^https?:\/\//i.test(value)) return false;
+  return !PLACEHOLDER.test(value);
+}
+
+function isRealKey(value: string | undefined): boolean {
+  if (!value) return false;
+  if (PLACEHOLDER.test(value)) return false;
+  return value.trim().length >= 20;
+}
+
+// Public demo mode: when Supabase credentials are absent or look like placeholders
+// the app runs entirely on built-in synthetic data and makes no real network calls.
 const { url: SUPABASE_URL, key: SUPABASE_PUBLISHABLE_KEY } = getSupabaseConfig();
-export const isDemoMode = !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY;
+export const isDemoMode = !isRealUrl(SUPABASE_URL) || !isRealKey(SUPABASE_PUBLISHABLE_KEY);
 
 function createSupabaseClient(): SupabaseClient<Database> {
   if (isDemoMode) {
     console.info(
-      "[Supabase] No credentials found — running in synthetic Demo Mode (no real data, no network calls).",
+      "[Supabase] No usable credentials found — running in synthetic Demo Mode (no real data, no network calls).",
     );
     return createDemoSupabaseClient() as unknown as SupabaseClient<Database>;
   }
