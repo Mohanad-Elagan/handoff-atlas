@@ -154,7 +154,7 @@ function Landing() {
               <p className="mt-3 max-w-xl text-sm text-slate-300 leading-relaxed">
                 Choose a care stage and friction pattern. Handoff Atlas estimates synthetic
                 handoff-failure risk, explains why the next step may break, and surfaces a
-                clinician-reviewed next move.
+                continuity action for review.
               </p>
 
               {/* Pathway mini-map */}
@@ -188,13 +188,10 @@ function Landing() {
                 <StatusBadge tone="emerald" label="Synthetic data only" />
                 <StatusBadge tone="slate" label="No login · no real client data" />
               </div>
-              <div className="mt-2 flex items-start gap-1.5 rounded-md border border-amber-400/30 bg-amber-400/10 px-2.5 py-1.5 text-[11px] text-amber-100 leading-relaxed">
-                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-amber-400 shrink-0" />
-                <span>
-                  <span className="font-semibold">
-                    Accuracy status: not clinically validated yet.
-                  </span>{" "}
-                  Designed for future validation against real next-step completion outcomes.
+              <div className="mt-2 flex items-start gap-1.5 rounded-md border border-sky-400/30 bg-sky-400/10 px-2.5 py-1.5 text-[11px] text-sky-100 leading-relaxed">
+                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-sky-400 shrink-0" />
+                <span className="font-medium">
+                  Transparent estimate · Synthetic example data · Built for validation
                 </span>
               </div>
             </div>
@@ -203,9 +200,9 @@ function Landing() {
             <div className="lg:pt-1">
               <HandoffTester />
               <p className="mt-3 text-[11px] text-slate-400 leading-relaxed">
-                Public research preview — synthetic data only. Your simulator inputs are not stored.
-                Do not enter personal health information. Not a diagnostic tool, treatment tool,
-                emergency service, or replacement for licensed clinical care.
+                Handoff Atlas is not a diagnostic, treatment, or emergency tool. It does not replace
+                licensed clinical care. Your inputs are not stored — do not enter personal health
+                information.
               </p>
             </div>
           </div>
@@ -306,7 +303,7 @@ function Landing() {
               <DiffRow>Maps the handoff between care steps</DiffRow>
               <DiffRow>Explains why the next step may break</DiffRow>
               <DiffRow>Cognitive-emotional friction + pathway stage</DiffRow>
-              <DiffRow>Routes a clinician-reviewed next move</DiffRow>
+              <DiffRow>Surfaces a continuity action for clinician review</DiffRow>
               <DiffRow no>Not a therapy chatbot or mood tracker</DiffRow>
               <DiffRow no>Not an EHR or diagnostic screener</DiffRow>
             </div>
@@ -363,41 +360,32 @@ function Landing() {
         </div>
       </section>
 
-      {/* === ACCURACY & VALIDATION === */}
+      {/* === EVIDENCE ROADMAP === */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10 border-t border-slate-200">
-        <div className="flex flex-wrap items-center gap-3 mb-4">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-              Accuracy &amp; validation
-            </p>
-            <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
-              Built for validation — and transparent about its current stage
-            </h2>
-          </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-[11px] font-medium text-amber-800">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-            Not clinically validated yet
-          </span>
+        <div className="mb-4">
+          <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
+            Evidence roadmap
+          </p>
+          <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
+            Designed from day one for outcome validation
+          </h2>
         </div>
 
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-semibold">
-              Current status
+              Current engine
             </div>
             <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">
-              A transparent, rule-based research preview running on synthetic data. The risk number
-              is a clearly labeled <span className="font-medium">estimate</span>.
+              Transparent rule-based handoff estimate using synthetic example data.
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-semibold">
-              Validated against
+              Validation target
             </div>
             <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">
-              Future <span className="font-medium">next-step completion</span> and{" "}
-              <span className="font-medium">time-to-disengagement</span> outcomes from real,
-              governed datasets.
+              Future outcome validation against next-step completion and time-to-disengagement.
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-4">
@@ -508,7 +496,7 @@ function TopNav() {
           </a>
           <span className="ml-1 inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-[11px] font-medium text-amber-200">
             <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-            Synthetic demo
+            Synthetic mode
           </span>
         </div>
       </div>

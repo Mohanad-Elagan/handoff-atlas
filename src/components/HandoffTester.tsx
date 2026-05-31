@@ -351,7 +351,7 @@ export function HandoffTester() {
           </DarkOutput>
           <DarkOutput
             icon={<Lightbulb className="h-3.5 w-3.5 text-sky-300" />}
-            title="Clinician-reviewed next move"
+            title="Continuity action for review"
           >
             {result.nextMove}
           </DarkOutput>
@@ -360,10 +360,8 @@ export function HandoffTester() {
 
       <div className="mt-3 space-y-1.5">
         <p className="text-[11px] text-slate-300 leading-relaxed">
-          Handoff Atlas provides a synthetic, rule-based{" "}
-          <span className="font-medium text-slate-100">estimate</span> for education and research
-          exploration. It is not a diagnosis, treatment recommendation, emergency service, or
-          substitute for licensed clinical care.
+          Handoff Atlas identifies a care-continuity action for clinician review. It does not
+          diagnose, treat, triage, or act on its own.
         </p>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-[11px] text-slate-400 leading-relaxed">
