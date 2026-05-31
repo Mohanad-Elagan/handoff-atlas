@@ -261,7 +261,7 @@ function Landing() {
         <div className="flex items-end justify-between flex-wrap gap-2 mb-4">
           <div>
             <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-              Demo cases
+              Example handoffs
             </p>
             <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
               Three pathway failure modes — end-to-end
@@ -363,20 +363,20 @@ function Landing() {
         </div>
       </section>
 
-      {/* === HOW ACCURACY WILL BE VALIDATED === */}
+      {/* === ACCURACY & VALIDATION === */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10 border-t border-slate-200">
         <div className="flex flex-wrap items-center gap-3 mb-4">
           <div>
             <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-              How accuracy will be validated
+              Accuracy &amp; validation
             </p>
             <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
-              Honest about what this is — and is not — yet
+              Built for validation — and transparent about its current stage
             </h2>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-[11px] font-medium text-amber-800">
             <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-            Accuracy status: not clinically validated yet
+            Not clinically validated yet
           </span>
         </div>
 
@@ -386,38 +386,27 @@ function Landing() {
               Current status
             </div>
             <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">
-              Today Handoff Atlas is a transparent, rule-based research preview. The risk number is
-              an <span className="font-medium">estimate</span>, not a clinically validated
-              prediction. Real accuracy requires future validation against observed outcomes.
+              A transparent, rule-based research preview running on synthetic data. The risk number
+              is a clearly labeled <span className="font-medium">estimate</span>.
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-semibold">
-              Outcomes to validate against
+              Validated against
             </div>
-            <ul className="mt-1.5 space-y-1.5 text-sm text-slate-700">
-              <li className="flex gap-2">
-                <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
-                <span>
-                  <span className="font-medium">Primary:</span> next-step completion (yes / no)
-                </span>
-              </li>
-              <li className="flex gap-2">
-                <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
-                <span>
-                  <span className="font-medium">Secondary:</span> time-to-disengagement
-                </span>
-              </li>
-            </ul>
+            <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">
+              Future <span className="font-medium">next-step completion</span> and{" "}
+              <span className="font-medium">time-to-disengagement</span> outcomes from real,
+              governed datasets.
+            </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-semibold">
-              Planned validation
+              Planned methods
             </div>
-            <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
-              Logistic-regression baseline, survival analysis, calibration curve, Brier score,
-              cross-validation, missing-data sensitivity analysis, subgroup/fairness validation,
-              Bayesian hierarchical modeling, and SHAP explainability.
+            <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">
+              Calibration, Brier score, survival analysis, missing-data checks, and subgroup
+              validation.
             </p>
             <Link
               to="/model"

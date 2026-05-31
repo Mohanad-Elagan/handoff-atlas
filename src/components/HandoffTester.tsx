@@ -174,7 +174,7 @@ export function HandoffTester() {
       </div>
 
       {/* Scenario rail — pathway-stage presets, not search examples */}
-      <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
+      <div className="mt-3 flex flex-wrap gap-1.5">
         {PRESETS.map((p) => {
           const active = activePreset === p.label;
           return (

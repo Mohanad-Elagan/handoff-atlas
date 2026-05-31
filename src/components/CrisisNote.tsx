@@ -19,8 +19,17 @@ export function CrisisNote({ compact = false }: { compact?: boolean }) {
       <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
       <p>
         If you are in immediate danger or crisis, contact emergency services or a local crisis
-        hotline. Handoff Atlas is a research prototype — not emergency support and not a replacement
-        for licensed clinical care.
+        hotline. In the U.S., call or text <span className="font-semibold">988</span> or visit{" "}
+        <a
+          href="https://988lifeline.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold underline underline-offset-2"
+        >
+          988lifeline.org
+        </a>
+        . Handoff Atlas is a research prototype — not emergency support and not a replacement for
+        licensed clinical care.
       </p>
     </div>
   );
