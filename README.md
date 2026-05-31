@@ -1,7 +1,5 @@
 # Handoff Atlas
 
-> _Prior / internal name: **ContinuityIQ-DT / Connect Flow IQ** (technical repository name unchanged)._
-
 **_A data-driven map of where mental-health care breaks — and how to keep people connected._**
 
 **Handoff Atlas is a clinician-supervised research prototype that models mental-health _care-handoff failure_ across the full care pathway and surfaces mechanism-matched, clinician-reviewed next moves.**
@@ -46,7 +44,7 @@
 
 ## Overview
 
-Handoff Atlas (prior/internal name: _ContinuityIQ-DT / Connect Flow IQ_) is a **care-handoff intelligence system** for predicting and preventing mental-health care disengagement. It models where care-continuity risk is forming across the full pathway — from pre-care hesitation through post-discharge follow-up — and gives a licensed clinician transparent, mechanism-level rationale plus a **clinician-reviewed** next move that is never auto-executed.
+Handoff Atlas is a **care-handoff intelligence system** for predicting and preventing mental-health care disengagement. It models where care-continuity risk is forming across the full pathway — from pre-care hesitation through post-discharge follow-up — and gives a licensed clinician transparent, mechanism-level rationale plus a **clinician-reviewed** next move that is never auto-executed.
 
 > **Most systems record the missed appointment _after_ it happens. Handoff Atlas models the handoff _before_ it fails.**
 
