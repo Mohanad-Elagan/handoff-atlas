@@ -1,0 +1,10 @@
+Redesign landing as split-screen Handoff Studio
+
+- Hero: split-screen workspace layout — left problem statement + pathway mini-map, right compact simulator with output visible above the fold
+- New headline "Find the break before the handoff fails." + supporting line; keep pathway-failure phrase as secondary
+- HandoffTester: compact 2x2 segmented controls, scenario rail with pathway-stage dots, live result
+- Top nav: Simulator / Pathway Map / Model / Protocol / Feedback + "Synthetic demo" badge
+- Trim repeated sections (problem-in-30s, use cases, why-different, how-it-works, how-to-use)
+- Feedback contact -> mohanad.elagan1@gmail.com with "do not send personal health information"
+- Add CrisisNote to /clients/$id for consistent safety boundary
+- Keep all routes, scoring logic, synthetic data, and safety language

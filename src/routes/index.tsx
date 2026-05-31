@@ -4,15 +4,7 @@ import { PathwayCanvas } from "@/components/PathwayCanvas";
 import { RiskFingerprint } from "@/components/RiskFingerprint";
 import { HandoffTester } from "@/components/HandoffTester";
 import { Button } from "@/components/ui/button";
-import {
-  ArrowRight,
-  AlertTriangle,
-  Compass,
-  Shuffle,
-  Waves,
-  CheckCircle2,
-  XCircle,
-} from "lucide-react";
+import { ArrowRight, AlertTriangle, Compass, CheckCircle2, XCircle } from "lucide-react";
 import { MechanismKey } from "@/lib/cdfs";
 
 export const Route = createFileRoute("/")({
@@ -20,29 +12,35 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "Handoff Atlas — Mapping where mental-health care breaks",
+        title: "Handoff Atlas — Find the break before the handoff fails",
       },
       {
         name: "description",
         content:
-          "A data-driven map of where mental-health care breaks — and how to keep people connected. Handoff Atlas models care-handoff failure across the full pathway: pre-care hesitation, counseling, active clinical care, referral handoff, and post-clinical follow-up.",
+          "Handoff Atlas maps where mental-health care continuity breaks — from first appointment to referral to post-discharge follow-up — using synthetic cognitive-emotional friction data.",
       },
       { property: "og:title", content: "Handoff Atlas" },
       {
         property: "og:description",
         content:
-          "Disengagement is not a single event. It is a pathway failure. Handoff Atlas models the handoff before it fails.",
+          "Disengagement is not a single event. It is a pathway failure. Handoff Atlas finds the break before the handoff fails.",
       },
     ],
   }),
 });
 
 const DEMO_PATHWAY = [
-  { key: "pre_clinical" as const, count: 4, risk: 38 },
-  { key: "counseling" as const, count: 5, risk: 44 },
-  { key: "active_clinical" as const, count: 7, risk: 52, highlight: true },
-  { key: "referral_transition" as const, count: 3, risk: 71 },
-  { key: "post_clinical" as const, count: 3, risk: 47 },
+  { key: "pre_clinical" as const, label: "Pre-care hesitation", count: 4, risk: 38 },
+  { key: "counseling" as const, label: "Counseling engagement", count: 5, risk: 44 },
+  {
+    key: "active_clinical" as const,
+    label: "Active clinical care",
+    count: 7,
+    risk: 52,
+    highlight: true,
+  },
+  { key: "referral_transition" as const, label: "Referral handoff", count: 3, risk: 71 },
+  { key: "post_clinical" as const, label: "Post-discharge follow-up", count: 3, risk: 47 },
 ];
 
 type DemoCase = {
@@ -131,56 +129,76 @@ const DEMO_CASES: DemoCase[] = [
 function Landing() {
   return (
     <div className="min-h-screen bg-white">
-      {/* ===== SIMULATOR-FIRST HERO (dark) ===== */}
+      {/* ===== HANDOFF STUDIO — split-screen workspace hero (dark) ===== */}
       <header className="relative overflow-hidden bg-slate-950 text-slate-100">
         {/* electric-blue glow accents */}
-        <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[460px] w-[820px] rounded-full bg-sky-500/20 blur-[120px]" />
+        <div className="pointer-events-none absolute -top-40 left-1/3 h-[460px] w-[820px] rounded-full bg-sky-500/20 blur-[120px]" />
         <div className="pointer-events-none absolute top-24 right-0 h-[300px] w-[300px] rounded-full bg-indigo-500/10 blur-[100px]" />
 
         <TopNav />
 
-        <div className="relative mx-auto max-w-5xl px-4 sm:px-6 pt-10 sm:pt-12 pb-12 text-center">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-sky-300/90 font-semibold">
-            Disengagement is not a single event. It is a pathway failure.
-          </p>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 pt-8 pb-10">
+          <div className="grid items-start gap-8 lg:grid-cols-[0.92fr_1.08fr]">
+            {/* LEFT — problem statement + pathway mini-map */}
+            <div className="pt-2">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-sky-300/90 font-semibold">
+                Disengagement is not a single event. It is a pathway failure.
+              </p>
+              <h1 className="mt-3 text-[30px] sm:text-[40px] lg:text-[46px] font-semibold tracking-tight text-white leading-[1.06] text-balance">
+                Find the{" "}
+                <span className="bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">
+                  break
+                </span>{" "}
+                before the handoff fails.
+              </h1>
+              <p className="mt-4 max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed">
+                Handoff Atlas maps where mental-health care continuity breaks — from first
+                appointment to referral to post-discharge follow-up — using synthetic
+                cognitive-emotional friction data.
+              </p>
 
-          <h1 className="mt-3 text-[32px] sm:text-[44px] lg:text-[52px] font-semibold tracking-tight text-white leading-[1.05] text-balance">
-            Simulate a care handoff{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">
-              before it fails
-            </span>
-            .
-          </h1>
+              {/* Pathway mini-map */}
+              <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-slate-400 font-semibold">
+                    Care pathway · where it breaks
+                  </span>
+                  <Link
+                    to="/dashboard"
+                    className="text-[11px] text-sky-300 hover:text-sky-200 inline-flex items-center gap-1"
+                  >
+                    Pathway map <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+                <ol className="space-y-1.5">
+                  {DEMO_PATHWAY.map((s) => (
+                    <PathwayRow
+                      key={s.key}
+                      label={s.label}
+                      risk={s.risk}
+                      highlight={"highlight" in s && Boolean(s.highlight)}
+                    />
+                  ))}
+                </ol>
+              </div>
 
-          <p className="mx-auto mt-3 max-w-2xl text-base sm:text-lg text-slate-200 font-medium">
-            Find where mental-health care breaks before the person disappears.
-          </p>
+              {/* Status badges */}
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <StatusBadge tone="amber" label="Synthetic demo mode" />
+                <StatusBadge tone="emerald" label="Pathway model online" />
+                <StatusBadge tone="slate" label="No real client data" />
+              </div>
+            </div>
 
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-400 leading-relaxed">
-            Choose a pathway stage and friction pattern. Handoff Atlas estimates synthetic
-            handoff-failure risk, explains why the next step may fail, and surfaces a
-            clinician-reviewed next move.
-          </p>
-
-          {/* Simulator */}
-          <div className="mt-7">
-            <HandoffTester />
+            {/* RIGHT — compact simulator with output visible */}
+            <div className="lg:pt-2">
+              <HandoffTester />
+              <p className="mt-3 text-[11px] text-slate-400 leading-relaxed">
+                Public demo uses synthetic data only. This is not a diagnostic tool, treatment tool,
+                emergency service, or replacement for licensed clinical care.
+              </p>
+            </div>
           </div>
-
-          {/* Status badges */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-            <StatusBadge tone="amber" label="Synthetic demo mode" />
-            <StatusBadge tone="sky" label="CDFS friction scale ready" />
-            <StatusBadge tone="emerald" label="Pathway model online" />
-            <StatusBadge tone="slate" label="No real client data" />
-            <StatusBadge tone="sky" label="Research prototype" />
-          </div>
-
-          {/* Try it safely */}
-          <p className="mx-auto mt-4 max-w-2xl text-[11px] text-slate-400 leading-relaxed">
-            Public demo uses synthetic data only. This is not a diagnostic tool, treatment tool,
-            emergency service, or replacement for licensed clinical care.
-          </p>
         </div>
       </header>
 
@@ -191,13 +209,13 @@ function Landing() {
             Every step — first appointment, return visit, referral, post-discharge — is a handoff
             where people quietly fall out of care.
           </Pillar>
-          <Pillar icon={<AlertTriangle className="h-4 w-4" />} title="Why the handoff may fail">
+          <Pillar icon={<AlertTriangle className="h-4 w-4" />} title="Why the next step may fail">
             A short check-in surfaces the friction behind a stalled step: an unclear next move,
             avoidance, planning overload, practical barriers, or fading hope.
           </Pillar>
           <Pillar
             icon={<CheckCircle2 className="h-4 w-4" />}
-            title="What clinician-reviewed action comes next"
+            title="What a clinician can review next"
           >
             Handoff Atlas suggests a matched next move a clinician reviews and approves — it never
             acts on its own.
@@ -205,34 +223,7 @@ function Landing() {
         </div>
       </section>
 
-      {/* === HOW TO USE THIS DEMO === */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-2">
-        <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-          How to use this demo
-        </p>
-        <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
-          Three steps to a synthetic handoff estimate
-        </h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <Step
-            n="01"
-            title="Select a care pathway stage"
-            body="Pick where the person is — from pre-care hesitation to post-discharge follow-up."
-          />
-          <Step
-            n="02"
-            title="Choose the friction pattern"
-            body="Set the main friction, barriers, clarity, and hope that may block the next step."
-          />
-          <Step
-            n="03"
-            title="Review the estimate"
-            body="Read the synthetic risk, why it may fail, and the clinician-reviewed next move."
-          />
-        </div>
-      </section>
-
-      {/* === PATHWAY CANVAS (signature visual, below the fold) === */}
+      {/* === PATHWAY CANVAS (signature visual) === */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-4">
         <div className="rounded-2xl border border-[var(--line-hairline)] bg-white p-4 sm:p-5 relative shadow-[0_1px_0_rgba(15,23,42,0.04),0_24px_60px_-40px_rgba(15,23,42,0.25)]">
           <div className="flex flex-wrap items-end justify-between gap-2 mb-3">
@@ -255,51 +246,18 @@ function Landing() {
         </div>
       </section>
 
-      {/* === THE PROBLEM IN 30 SECONDS === */}
-      <section className="bg-slate-950 text-slate-100">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-sky-400 font-semibold">
-            The problem in 30 seconds
-          </p>
-          <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-white max-w-3xl">
-            People rarely fail care because they stopped caring. They fail at the handoffs.
-          </h2>
-          <div className="mt-5 grid gap-3 md:grid-cols-3">
-            <ProblemCard n="01" title="It is not a motivation problem">
-              People often do not fail care because they do not care. The intent to get better is
-              usually there — the connection to the next step is what breaks.
-            </ProblemCard>
-            <ProblemCard n="02" title="Care breaks at the handoffs">
-              Disengagement happens at booking, intake, the return visit, the referral, the
-              between-session homework, and post-discharge follow-up — the seams between steps.
-            </ProblemCard>
-            <ProblemCard n="03" title="Handoff Atlas maps the break">
-              Handoff Atlas maps where the pathway is breaking, why it is breaking, and what
-              clinician-reviewed next move may help — before the appointment is missed.
-            </ProblemCard>
-          </div>
-          <div className="mt-5 rounded-xl border border-sky-900/60 bg-sky-950/40 px-4 py-3 text-sm text-sky-100 leading-relaxed">
-            <span className="font-semibold text-white">
-              Disengagement is not a single event. It is a pathway failure.
-            </span>{" "}
-            Pre-care hesitation → counseling engagement → active clinical care → referral handoff →
-            post-clinical follow-up.
-          </div>
-        </div>
-      </section>
-
-      {/* === DEMO CASE WALKTHROUGH === */}
+      {/* === DEMO CASES === */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
         <div className="flex items-end justify-between flex-wrap gap-2 mb-4">
           <div>
             <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-              Demo case walkthrough
+              Demo cases
             </p>
             <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
               Three pathway failure modes — end-to-end
             </h2>
             <p className="text-sm text-slate-600 mt-1 max-w-2xl">
-              Each synthetic case shows pathway stage, prototype risk score, risk fingerprint,
+              Each synthetic case shows pathway stage, prototype risk score, friction pattern,
               mechanism rationale, and a clinician-reviewed recommended action.
             </p>
           </div>
@@ -317,124 +275,8 @@ function Landing() {
         </div>
       </section>
 
-      {/* === USE CASES (kept) === */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-10">
-        <div className="flex items-end justify-between flex-wrap gap-2 mb-4">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-              Where continuity breaks
-            </p>
-            <h2 className="text-xl font-semibold tracking-tight text-slate-950">
-              Pathway failure modes the system watches for
-            </h2>
-          </div>
-        </div>
-
-        <div className="grid gap-3 md:grid-cols-3">
-          <UseCase
-            icon={<Compass className="h-4 w-4" />}
-            tag="Pre-care hesitation"
-            stage="Pre-clinical → Counseling"
-            body="Clarity and hope mechanisms suggest a person considering support but unable to take the first step."
-            mechs={["Clarity", "Hope / expectancy"]}
-          />
-          <UseCase
-            icon={<Shuffle className="h-4 w-4" />}
-            tag="Referral handoff failure"
-            stage="Active clinical → Referral"
-            body="Practical-barrier and executive-function friction spike during provider transitions — the silent dropout zone."
-            mechs={["Practical barrier", "Executive function"]}
-            accent
-          />
-          <UseCase
-            icon={<Waves className="h-4 w-4" />}
-            tag="Post-discharge relapse warning"
-            stage="Post-clinical"
-            body="Self-reported warning signs (sleep, isolation, rumination) trigger booster-session recommendations."
-            mechs={["Relapse warning", "Emotional avoidance"]}
-          />
-        </div>
-      </section>
-
-      {/* === WHY THIS IS DIFFERENT === */}
-      <section className="bg-gradient-to-b from-white to-slate-50 border-y border-slate-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
-          <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8 items-start">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-                Why this is different
-              </p>
-              <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
-                A care-handoff intelligence system — not another mental-health app.
-              </h2>
-              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-                Handoff Atlas focuses on the missing layer between needing help and actually staying
-                connected to help. It uses cognitive-emotional friction plus pathway-stage data to
-                explain why the next step may fail.
-              </p>
-            </div>
-            <div className="grid sm:grid-cols-2 gap-3">
-              <DiffRow no>Not a therapy chatbot</DiffRow>
-              <DiffRow no>Not a mood tracker</DiffRow>
-              <DiffRow no>Not a diagnostic screener</DiffRow>
-              <DiffRow no>Not an EHR</DiffRow>
-              <DiffRow>A care-handoff intelligence system</DiffRow>
-              <DiffRow>The missing layer between needing help and staying connected</DiffRow>
-              <DiffRow>Cognitive-emotional friction + pathway-stage data</DiffRow>
-              <DiffRow>Explains why the next step may fail</DiffRow>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* === HOW IT WORKS === */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
-        <div className="grid lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-1">
-            <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-              Method
-            </p>
-            <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
-              Rule-based today.
-              <br />
-              Mechanistic-statistical tomorrow.
-            </h2>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              A brief Care Disengagement Friction Scale (CDFS) check-in maps onto seven
-              theory-driven mechanisms. Transparent scoring routes a mechanism-matched,
-              clinician-reviewed next step — without ever replacing clinician judgment.
-            </p>
-            <div className="mt-3">
-              <Link
-                to="/model"
-                className="text-xs text-sky-700 hover:text-sky-900 inline-flex items-center gap-1"
-              >
-                See the computational model <ArrowRight className="h-3 w-3" />
-              </Link>
-            </div>
-          </div>
-          <div className="lg:col-span-2 grid sm:grid-cols-3 gap-3">
-            <Step
-              n="01"
-              title="Capture"
-              body="60–90s CDFS check-in within the pathway stage the client is in."
-            />
-            <Step
-              n="02"
-              title="Map"
-              body="Items resolve into seven cognitive-emotional and practical friction mechanisms."
-            />
-            <Step
-              n="03"
-              title="Route"
-              body="Mechanism-matched, clinician-reviewed follow-up suggestion. Logged for research."
-            />
-          </div>
-        </div>
-      </section>
-
       {/* === WHO THIS IS FOR / WHAT THIS IS NOT === */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10 border-t border-slate-200">
         <div className="grid gap-8 lg:grid-cols-2">
           <div>
             <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
@@ -471,37 +313,35 @@ function Landing() {
               Clear boundaries, by design
             </h2>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              <DiffRow no>Not a therapy chatbot</DiffRow>
-              <DiffRow no>Not a mood tracker</DiffRow>
-              <DiffRow no>Not an emergency triage tool</DiffRow>
-              <DiffRow no>Not a diagnostic screener</DiffRow>
-              <DiffRow no>Not an EHR</DiffRow>
-              <DiffRow no>Not for real patient data in the public demo</DiffRow>
+              <DiffRow>Not a therapy chatbot</DiffRow>
+              <DiffRow>Not a mood tracker</DiffRow>
+              <DiffRow>Not an emergency triage tool</DiffRow>
+              <DiffRow>Not a diagnostic screener</DiffRow>
+              <DiffRow>Not an EHR</DiffRow>
+              <DiffRow>Not for real patient data in the public demo</DiffRow>
             </div>
           </div>
         </div>
       </section>
 
       {/* === FEEDBACK / CONTACT === */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-10">
+      <section id="feedback" className="mx-auto max-w-7xl px-4 sm:px-6 pb-10">
         <div className="rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 to-white p-5 sm:p-6 text-center">
           <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-slate-950">
             Interested in piloting or giving feedback?
           </h2>
           <p className="mt-2 text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Handoff Atlas is a research prototype shared as a synthetic public demo. We would love
-            to hear from researchers, clinics, and builders exploring care-continuity work. Please
-            do not send any real patient or health information.
+            to hear from researchers, clinics, and builders exploring care-continuity work.
           </p>
           <div className="mt-4">
             <Button asChild size="sm" className="bg-slate-950 hover:bg-slate-800 text-white">
-              <a href="mailto:hello@example.com?subject=Handoff%20Atlas%20feedback">
+              <a href="mailto:mohanad.elagan1@gmail.com?subject=Handoff%20Atlas%20feedback">
                 Share feedback <ArrowRight className="h-3.5 w-3.5" />
               </a>
             </Button>
             <p className="mt-2 text-[11px] text-slate-500">
-              Placeholder contact — replace with your address before publishing. No data is
-              collected on this site.
+              Please do not send personal health information. No data is collected on this site.
             </p>
           </div>
         </div>
@@ -514,8 +354,9 @@ function Landing() {
           <div className="text-sm text-amber-950 space-y-1.5 leading-relaxed">
             <p className="font-medium text-amber-900">Ethical prototype boundary</p>
             <p>
-              This MVP is for research and educational use only. It does not diagnose, treat, triage
-              emergencies, or replace licensed clinicians. All data shown is synthetic.
+              Prototype for research and educational use only. Not a diagnostic tool, not emergency
+              support, and not a replacement for licensed clinical care. All data shown is
+              synthetic.
             </p>
             <p>
               If you are in immediate danger or crisis, contact emergency services or a local crisis
@@ -535,7 +376,7 @@ function TopNav() {
     "hidden sm:inline-block rounded-md px-3 py-1.5 text-slate-300 hover:text-white hover:bg-white/5 transition-colors";
   return (
     <nav className="relative z-10 border-b border-white/10">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight text-white">
           <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-sky-500/20 ring-1 ring-sky-400/30">
             <span className="h-2 w-2 rounded-full bg-sky-400" />
@@ -547,20 +388,58 @@ function TopNav() {
             Simulator
           </a>
           <Link to="/dashboard" className={navClass}>
-            Handoff Map
-          </Link>
-          <Link to="/analytics" className={navClass}>
-            Risk Pattern
+            Pathway Map
           </Link>
           <Link to="/model" className={navClass}>
-            Research Model
+            Model
           </Link>
           <Link to="/research" className={navClass}>
             Protocol
           </Link>
+          <a href="#feedback" className={navClass}>
+            Feedback
+          </a>
+          <span className="ml-1 inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-[11px] font-medium text-amber-200">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+            Synthetic demo
+          </span>
         </div>
       </div>
     </nav>
+  );
+}
+
+function PathwayRow({
+  label,
+  risk,
+  highlight,
+}: {
+  label: string;
+  risk: number;
+  highlight?: boolean;
+}) {
+  const tone =
+    risk >= 65
+      ? { dot: "bg-rose-400", bar: "bg-rose-500", text: "text-rose-300" }
+      : risk >= 45
+        ? { dot: "bg-amber-400", bar: "bg-amber-400", text: "text-amber-200" }
+        : { dot: "bg-emerald-400", bar: "bg-emerald-400", text: "text-emerald-200" };
+  return (
+    <li className="flex items-center gap-2.5">
+      <span className={"h-1.5 w-1.5 rounded-full shrink-0 " + tone.dot} />
+      <span
+        className={
+          "text-xs w-36 shrink-0 truncate " +
+          (highlight ? "text-white font-medium" : "text-slate-300")
+        }
+      >
+        {label}
+      </span>
+      <span className="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
+        <span className={"block h-full rounded-full " + tone.bar} style={{ width: `${risk}%` }} />
+      </span>
+      <span className={"text-[11px] tabular-nums w-7 text-right " + tone.text}>{risk}</span>
+    </li>
   );
 }
 
@@ -584,24 +463,6 @@ function StatusBadge({
       <span className={"h-1.5 w-1.5 rounded-full " + dot} />
       {label}
     </span>
-  );
-}
-
-function ProblemCard({
-  n,
-  title,
-  children,
-}: {
-  n: string;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-      <div className="font-mono text-[10px] tracking-[0.18em] text-sky-400">§{n}</div>
-      <div className="mt-1 text-sm font-semibold text-white">{title}</div>
-      <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">{children}</p>
-    </div>
   );
 }
 
@@ -711,81 +572,11 @@ function DemoCaseCard({ c }: { c: DemoCase }) {
   );
 }
 
-function UseCase({
-  icon,
-  tag,
-  stage,
-  body,
-  mechs,
-  accent,
-}: {
-  icon: React.ReactNode;
-  tag: string;
-  stage: string;
-  body: string;
-  mechs: string[];
-  accent?: boolean;
-}) {
+function DiffRow({ children }: { children: React.ReactNode }) {
   return (
-    <div
-      className={
-        "relative rounded-xl border p-4 bg-white transition hover:-translate-y-0.5 hover:shadow-md " +
-        (accent ? "border-sky-300 ring-1 ring-sky-100" : "border-slate-200")
-      }
-    >
-      <div className="flex items-center gap-2">
-        <span
-          className={
-            "inline-flex h-7 w-7 items-center justify-center rounded-md " +
-            (accent ? "bg-slate-950 text-sky-300" : "bg-slate-100 text-slate-700")
-          }
-        >
-          {icon}
-        </span>
-        <span className="text-[10px] uppercase tracking-[0.18em] text-slate-500 font-mono">
-          {stage}
-        </span>
-      </div>
-      <h3 className="mt-2.5 text-sm font-semibold text-slate-950">{tag}</h3>
-      <p className="mt-1 text-xs text-slate-600 leading-relaxed">{body}</p>
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {mechs.map((m) => (
-          <span
-            key={m}
-            className="text-[10px] rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-slate-700"
-          >
-            {m}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function DiffRow({ children, no }: { children: React.ReactNode; no?: boolean }) {
-  return (
-    <div
-      className={
-        "flex items-start gap-2 rounded-lg border bg-white px-3 py-2 text-sm " +
-        (no ? "border-slate-200 text-slate-500" : "border-sky-200 text-slate-900")
-      }
-    >
-      {no ? (
-        <XCircle className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
-      ) : (
-        <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
-      )}
+    <div className="flex items-start gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-500">
+      <XCircle className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
       <span className="leading-snug">{children}</span>
-    </div>
-  );
-}
-
-function Step({ n, title, body }: { n: string; title: string; body: string }) {
-  return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
-      <div className="text-[10px] font-mono text-sky-700 tracking-widest">{n}</div>
-      <div className="mt-1 text-sm font-semibold text-slate-900">{title}</div>
-      <p className="mt-1 text-xs text-slate-600 leading-relaxed">{body}</p>
     </div>
   );
 }

@@ -15,6 +15,7 @@ import {
 } from "@/lib/cdfs";
 import { RiskFingerprint } from "@/components/RiskFingerprint";
 import { MechanismBriefing } from "@/components/MechanismBriefing";
+import { CrisisNote } from "@/components/CrisisNote";
 import {
   XAxis,
   YAxis,
@@ -176,6 +177,11 @@ function ClientDetail() {
               </Button>
             </div>
           )}
+        </div>
+
+        {/* Safety boundary — consistent on every care-related view */}
+        <div className="mt-4">
+          <CrisisNote />
         </div>
 
         {/* Continuity profile strip */}

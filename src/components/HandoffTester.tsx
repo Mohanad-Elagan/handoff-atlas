@@ -25,9 +25,18 @@ const FRICTION_OPTIONS: { value: MechanismKey; label: string }[] = [
 
 const LMH = [
   { value: 1, label: "Low" },
-  { value: 2, label: "Moderate" },
+  { value: 2, label: "Mod" },
   { value: 3, label: "High" },
 ];
+
+// Each preset reads as a care scenario tied to a specific pathway stage.
+const STAGE_DOT: Record<StageKey, string> = {
+  pre_clinical: "bg-sky-400",
+  counseling: "bg-indigo-400",
+  active_clinical: "bg-emerald-400",
+  referral_transition: "bg-rose-400",
+  post_clinical: "bg-amber-400",
+};
 
 type Scenario = {
   stage: StageKey;
@@ -97,8 +106,9 @@ const PRESETS: { label: string; scenario: Scenario }[] = [
 ];
 
 /**
- * "Test a handoff" — the simulator-first hero interaction for the homepage.
+ * "Test a handoff" — the compact simulator that anchors the Handoff Studio hero.
  * Synthetic, prototype rule-based scoring only (shared with /simulator).
+ * Result updates live; the panel keeps inputs and output visible together.
  */
 export function HandoffTester() {
   const [stage, setStage] = useState<StageKey>("referral_transition");
@@ -152,7 +162,7 @@ export function HandoffTester() {
   return (
     <div
       id="test-a-handoff"
-      className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm p-4 sm:p-5 text-left shadow-[0_30px_80px_-40px_rgba(2,132,199,0.6)]"
+      className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm p-4 text-left shadow-[0_30px_80px_-40px_rgba(2,132,199,0.6)]"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] uppercase tracking-[0.18em] text-sky-300 font-semibold inline-flex items-center gap-1.5">
@@ -163,9 +173,32 @@ export function HandoffTester() {
         </span>
       </div>
 
-      <div className="mt-4 grid gap-5 md:grid-cols-2">
+      {/* Scenario rail — pathway-stage presets, not search examples */}
+      <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
+        {PRESETS.map((p) => {
+          const active = activePreset === p.label;
+          return (
+            <button
+              key={p.label}
+              type="button"
+              onClick={() => applyPreset(p.label, p.scenario)}
+              className={
+                "shrink-0 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors border " +
+                (active
+                  ? "bg-sky-500 border-sky-400 text-white"
+                  : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10")
+              }
+            >
+              <span className={"h-1.5 w-1.5 rounded-full " + STAGE_DOT[p.scenario.stage]} />
+              {p.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-3 grid gap-4 md:grid-cols-2">
         {/* === Inputs === */}
-        <div className="space-y-3.5">
+        <div className="space-y-2.5">
           <DarkField label="Pathway stage">
             <DarkSelect
               value={stage}
@@ -177,7 +210,7 @@ export function HandoffTester() {
             />
           </DarkField>
 
-          <DarkField label="Main friction mechanism">
+          <DarkField label="Main friction">
             <DarkSelect
               value={primary}
               onChange={(v) => {
@@ -188,73 +221,72 @@ export function HandoffTester() {
             />
           </DarkField>
 
-          <DarkField label="Barrier level">
-            <Segmented
-              value={barrier}
-              onChange={(v) => {
-                setBarrier(v);
-                clearPreset();
-              }}
-              options={LMH}
-            />
-          </DarkField>
-
-          <DarkField label="Support clarity">
-            <Segmented
-              value={clarity}
-              onChange={(v) => {
-                setClarity(v);
-                clearPreset();
-              }}
-              options={LMH}
-            />
-          </DarkField>
-
-          <DarkField label="Hope / expectancy">
-            <Segmented
-              value={hope}
-              onChange={(v) => {
-                setHope(v);
-                clearPreset();
-              }}
-              options={LMH}
-            />
-          </DarkField>
-
-          <DarkField label="Previous missed step">
-            <Segmented
-              value={missedStep ? 1 : 0}
-              onChange={(v) => {
-                setMissedStep(v === 1);
-                clearPreset();
-              }}
-              options={[
-                { value: 0, label: "No" },
-                { value: 1, label: "Yes" },
-              ]}
-            />
-          </DarkField>
+          <div className="grid grid-cols-2 gap-2">
+            <DarkField label="Barrier">
+              <Segmented
+                value={barrier}
+                onChange={(v) => {
+                  setBarrier(v);
+                  clearPreset();
+                }}
+                options={LMH}
+              />
+            </DarkField>
+            <DarkField label="Support clarity">
+              <Segmented
+                value={clarity}
+                onChange={(v) => {
+                  setClarity(v);
+                  clearPreset();
+                }}
+                options={LMH}
+              />
+            </DarkField>
+            <DarkField label="Hope / expectancy">
+              <Segmented
+                value={hope}
+                onChange={(v) => {
+                  setHope(v);
+                  clearPreset();
+                }}
+                options={LMH}
+              />
+            </DarkField>
+            <DarkField label="Missed step">
+              <Segmented
+                value={missedStep ? 1 : 0}
+                onChange={(v) => {
+                  setMissedStep(v === 1);
+                  clearPreset();
+                }}
+                options={[
+                  { value: 0, label: "No" },
+                  { value: 1, label: "Yes" },
+                ]}
+              />
+            </DarkField>
+          </div>
 
           <button
             type="button"
-            className="mt-1 w-full rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-semibold text-sm py-2.5 transition-colors inline-flex items-center justify-center gap-2 shadow-[0_8px_30px_-10px_rgba(14,165,233,0.8)]"
+            className="mt-0.5 w-full rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-semibold text-sm py-2 transition-colors inline-flex items-center justify-center gap-2 shadow-[0_8px_30px_-10px_rgba(14,165,233,0.8)]"
           >
             <Zap className="h-4 w-4" /> Analyze handoff
           </button>
         </div>
 
         {/* === Output === */}
-        <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4 flex flex-col">
+        <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3.5 flex flex-col">
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="text-[10px] uppercase tracking-[0.16em] text-slate-400 font-semibold">
                 Handoff-failure risk
               </div>
               <div
-                className={"text-5xl font-semibold tabular-nums leading-none mt-1 " + scoreColor}
+                className={"text-4xl font-semibold tabular-nums leading-none mt-1 " + scoreColor}
               >
                 {result.risk}
-                <span className="text-lg text-slate-500">/100</span>
+                <span className="text-base text-slate-500">/100</span>
               </div>
               <span
                 className={
@@ -269,13 +301,13 @@ export function HandoffTester() {
                 {result.category} risk
               </span>
             </div>
-            {/* Small Risk Fingerprint preview on a light chip for contrast */}
-            <div className="shrink-0 rounded-lg bg-white p-1.5 w-[128px]">
+            {/* Compact friction pattern / Risk Fingerprint preview */}
+            <div className="shrink-0 rounded-lg bg-white p-1.5 w-[112px]">
               <RiskFingerprint
                 mechanisms={result.mechanisms}
                 primary={primary}
                 secondary={secondary}
-                size={120}
+                size={104}
                 showLegend={false}
                 compact
               />
@@ -307,51 +339,19 @@ export function HandoffTester() {
           >
             {result.nextMove}
           </DarkOutput>
-
-          <div className="mt-3 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[10px] text-slate-400 leading-relaxed">
-            Demo-only · simulated confidence:{" "}
-            <span className="text-slate-200 font-medium">{result.confidence}</span>. Rule-based and
-            uncalibrated — not validated against real handoff outcomes.
-          </div>
         </div>
       </div>
 
-      {/* === Preset examples === */}
-      <div className="mt-4">
-        <div className="text-[10px] uppercase tracking-[0.16em] text-slate-400 font-semibold mb-1.5">
-          Try a preset
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {PRESETS.map((p) => {
-            const active = activePreset === p.label;
-            return (
-              <button
-                key={p.label}
-                type="button"
-                onClick={() => applyPreset(p.label, p.scenario)}
-                className={
-                  "rounded-full px-3 py-1 text-xs font-medium transition-colors border " +
-                  (active
-                    ? "bg-sky-500 border-sky-400 text-white"
-                    : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10")
-                }
-              >
-                {p.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <p className="text-[11px] text-slate-400 leading-relaxed">
-          Prototype rule-based estimate using synthetic data. Not a diagnosis.
+          Synthetic rule-based estimate. Not a diagnosis. Simulated confidence:{" "}
+          <span className="text-slate-200 font-medium">{result.confidence}</span> (uncalibrated).
         </p>
         <Link
           to="/simulator"
           className="text-xs text-sky-300 hover:text-sky-200 inline-flex items-center gap-1"
         >
-          Open the full simulator <ArrowRight className="h-3 w-3" />
+          Full simulator <ArrowRight className="h-3 w-3" />
         </Link>
       </div>
     </div>
@@ -361,7 +361,7 @@ export function HandoffTester() {
 function DarkField({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block space-y-1">
-      <span className="text-xs uppercase tracking-[0.12em] text-slate-400 font-medium">
+      <span className="text-[11px] uppercase tracking-[0.1em] text-slate-400 font-medium">
         {label}
       </span>
       {children}
@@ -382,7 +382,7 @@ function DarkSelect({
     <select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:border-sky-400 focus:outline-none focus:ring-1 focus:ring-sky-400"
+      className="w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-1.5 text-sm text-slate-100 focus:border-sky-400 focus:outline-none focus:ring-1 focus:ring-sky-400"
     >
       {options.map((o) => (
         <option key={o.value} value={o.value} className="bg-slate-900 text-slate-100">
@@ -403,7 +403,7 @@ function Segmented({
   options: { value: number; label: string }[];
 }) {
   return (
-    <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)` }}>
+    <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)` }}>
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -413,7 +413,7 @@ function Segmented({
             onClick={() => onChange(o.value)}
             aria-pressed={active}
             className={
-              "rounded-lg px-2 py-2 text-xs font-medium transition-colors border " +
+              "rounded-md px-1 py-1.5 text-[11px] font-medium transition-colors border " +
               (active
                 ? "bg-sky-500 border-sky-400 text-white"
                 : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10")
@@ -437,7 +437,7 @@ function DarkOutput({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mt-2.5">
+    <div className="mt-2">
       <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-slate-400 font-semibold">
         {icon} {title}
       </div>
