@@ -152,9 +152,13 @@ function Landing() {
             .
           </h1>
 
-          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
-            Select a pathway stage and friction pattern. Handoff Atlas estimates synthetic
-            handoff-failure risk, shows why the next step may break, and surfaces a
+          <p className="mx-auto mt-3 max-w-2xl text-base sm:text-lg text-slate-200 font-medium">
+            Find where mental-health care breaks before the person disappears.
+          </p>
+
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-400 leading-relaxed">
+            Choose a pathway stage and friction pattern. Handoff Atlas estimates synthetic
+            handoff-failure risk, explains why the next step may fail, and surfaces a
             clinician-reviewed next move.
           </p>
 
@@ -169,7 +173,14 @@ function Landing() {
             <StatusBadge tone="sky" label="CDFS friction scale ready" />
             <StatusBadge tone="emerald" label="Pathway model online" />
             <StatusBadge tone="slate" label="No real client data" />
+            <StatusBadge tone="sky" label="Research prototype" />
           </div>
+
+          {/* Try it safely */}
+          <p className="mx-auto mt-4 max-w-2xl text-[11px] text-slate-400 leading-relaxed">
+            Public demo uses synthetic data only. This is not a diagnostic tool, treatment tool,
+            emergency service, or replacement for licensed clinical care.
+          </p>
         </div>
       </header>
 
@@ -191,6 +202,33 @@ function Landing() {
             Handoff Atlas suggests a matched next move a clinician reviews and approves — it never
             acts on its own.
           </Pillar>
+        </div>
+      </section>
+
+      {/* === HOW TO USE THIS DEMO === */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-2">
+        <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
+          How to use this demo
+        </p>
+        <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
+          Three steps to a synthetic handoff estimate
+        </h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <Step
+            n="01"
+            title="Select a care pathway stage"
+            body="Pick where the person is — from pre-care hesitation to post-discharge follow-up."
+          />
+          <Step
+            n="02"
+            title="Choose the friction pattern"
+            body="Set the main friction, barriers, clarity, and hope that may block the next step."
+          />
+          <Step
+            n="03"
+            title="Review the estimate"
+            body="Read the synthetic risk, why it may fail, and the clinician-reviewed next move."
+          />
         </div>
       </section>
 
@@ -391,6 +429,80 @@ function Landing() {
               title="Route"
               body="Mechanism-matched, clinician-reviewed follow-up suggestion. Logged for research."
             />
+          </div>
+        </div>
+      </section>
+
+      {/* === WHO THIS IS FOR / WHAT THIS IS NOT === */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
+              Who this is for
+            </p>
+            <h2 className="mt-1 text-xl font-semibold tracking-tight text-slate-950">
+              Built for people studying and supporting care continuity
+            </h2>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {[
+                "Clinical psychology researchers",
+                "Counseling centers",
+                "Care navigators",
+                "Digital mental-health builders",
+                "Biostatistics / public-health researchers",
+                "Students exploring clinical-science tools",
+              ].map((w) => (
+                <li
+                  key={w}
+                  className="flex items-start gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700"
+                >
+                  <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
+                  <span className="leading-snug">{w}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
+              What this is not
+            </p>
+            <h2 className="mt-1 text-xl font-semibold tracking-tight text-slate-950">
+              Clear boundaries, by design
+            </h2>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              <DiffRow no>Not a therapy chatbot</DiffRow>
+              <DiffRow no>Not a mood tracker</DiffRow>
+              <DiffRow no>Not an emergency triage tool</DiffRow>
+              <DiffRow no>Not a diagnostic screener</DiffRow>
+              <DiffRow no>Not an EHR</DiffRow>
+              <DiffRow no>Not for real patient data in the public demo</DiffRow>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* === FEEDBACK / CONTACT === */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-10">
+        <div className="rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 to-white p-5 sm:p-6 text-center">
+          <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-slate-950">
+            Interested in piloting or giving feedback?
+          </h2>
+          <p className="mt-2 text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Handoff Atlas is a research prototype shared as a synthetic public demo. We would love
+            to hear from researchers, clinics, and builders exploring care-continuity work. Please
+            do not send any real patient or health information.
+          </p>
+          <div className="mt-4">
+            <Button asChild size="sm" className="bg-slate-950 hover:bg-slate-800 text-white">
+              <a href="mailto:hello@example.com?subject=Handoff%20Atlas%20feedback">
+                Share feedback <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            </Button>
+            <p className="mt-2 text-[11px] text-slate-500">
+              Placeholder contact — replace with your address before publishing. No data is
+              collected on this site.
+            </p>
           </div>
         </div>
       </section>

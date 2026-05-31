@@ -92,9 +92,11 @@ export function simulateHandoff(input: HandoffInput): HandoffResult {
   const risk = Math.max(0, Math.min(100, Math.round(raw)));
   const category: "low" | "moderate" | "high" = risk < 35 ? "low" : risk < 65 ? "moderate" : "high";
 
-  // Simulated confidence widens when the two leading signals disagree.
+  // Simulated confidence: higher when the two leading signals disagree, or when
+  // the estimate sits near the extremes (clearer signal). Demo-only heuristic.
   const spread = secondary ? Math.abs(MECH_WEIGHT[primary] - MECH_WEIGHT[secondary]) : 0;
-  const confidence: "low" | "moderate" = spread > 4 ? "moderate" : "low";
+  const extreme = risk <= 30 || risk >= 75;
+  const confidence: "low" | "moderate" = spread > 4 || extreme ? "moderate" : "low";
 
   // Build a fingerprint from the inputs for the signature visual.
   const mechanisms: Record<MechanismKey, number> = {

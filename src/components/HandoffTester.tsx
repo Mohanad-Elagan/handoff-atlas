@@ -23,7 +23,7 @@ const FRICTION_OPTIONS: { value: MechanismKey; label: string }[] = [
   { value: "relapse_warning", label: "Relapse" },
 ];
 
-const BARRIER_OPTIONS = [
+const LMH = [
   { value: 1, label: "Low" },
   { value: 2, label: "Moderate" },
   { value: 3, label: "High" },
@@ -33,13 +33,22 @@ type Scenario = {
   stage: StageKey;
   primary: MechanismKey;
   barrier: number;
+  clarity: number;
+  hope: number;
   missedStep: boolean;
 };
 
 const PRESETS: { label: string; scenario: Scenario }[] = [
   {
     label: "First appointment",
-    scenario: { stage: "pre_clinical", primary: "clarity", barrier: 2, missedStep: false },
+    scenario: {
+      stage: "pre_clinical",
+      primary: "clarity",
+      barrier: 2,
+      clarity: 1,
+      hope: 2,
+      missedStep: false,
+    },
   },
   {
     label: "Return after intake",
@@ -47,6 +56,8 @@ const PRESETS: { label: string; scenario: Scenario }[] = [
       stage: "counseling",
       primary: "emotional_avoidance",
       barrier: 1,
+      clarity: 2,
+      hope: 2,
       missedStep: false,
     },
   },
@@ -56,6 +67,8 @@ const PRESETS: { label: string; scenario: Scenario }[] = [
       stage: "referral_transition",
       primary: "practical_barrier",
       barrier: 3,
+      clarity: 1,
+      hope: 2,
       missedStep: true,
     },
   },
@@ -65,12 +78,21 @@ const PRESETS: { label: string; scenario: Scenario }[] = [
       stage: "active_clinical",
       primary: "executive_function",
       barrier: 2,
+      clarity: 2,
+      hope: 2,
       missedStep: false,
     },
   },
   {
     label: "Post-discharge check-in",
-    scenario: { stage: "post_clinical", primary: "relapse_warning", barrier: 1, missedStep: true },
+    scenario: {
+      stage: "post_clinical",
+      primary: "relapse_warning",
+      barrier: 1,
+      clarity: 2,
+      hope: 1,
+      missedStep: true,
+    },
   },
 ];
 
@@ -82,12 +104,14 @@ export function HandoffTester() {
   const [stage, setStage] = useState<StageKey>("referral_transition");
   const [primary, setPrimary] = useState<MechanismKey>("practical_barrier");
   const [barrier, setBarrier] = useState(3);
+  const [clarity, setClarity] = useState(1);
+  const [hope, setHope] = useState(2);
   const [missedStep, setMissedStep] = useState(true);
   const [activePreset, setActivePreset] = useState<string | null>("Referral handoff");
 
   const result = useMemo(
-    () => simulateHandoff({ stage, primary, barrier, missedStep }),
-    [stage, primary, barrier, missedStep],
+    () => simulateHandoff({ stage, primary, barrier, clarity, hope, missedStep }),
+    [stage, primary, barrier, clarity, hope, missedStep],
   );
 
   // Pick the strongest non-primary mechanism so the fingerprint reads well.
@@ -98,10 +122,16 @@ export function HandoffTester() {
     return entries.length ? entries[0][0] : undefined;
   }, [result.mechanisms, primary]);
 
+  function clearPreset() {
+    setActivePreset(null);
+  }
+
   function applyPreset(label: string, s: Scenario) {
     setStage(s.stage);
     setPrimary(s.primary);
     setBarrier(s.barrier);
+    setClarity(s.clarity);
+    setHope(s.hope);
     setMissedStep(s.missedStep);
     setActivePreset(label);
   }
@@ -141,18 +171,18 @@ export function HandoffTester() {
               value={stage}
               onChange={(v) => {
                 setStage(v as StageKey);
-                setActivePreset(null);
+                clearPreset();
               }}
               options={STAGE_OPTIONS}
             />
           </DarkField>
 
-          <DarkField label="Main friction">
+          <DarkField label="Main friction mechanism">
             <DarkSelect
               value={primary}
               onChange={(v) => {
                 setPrimary(v as MechanismKey);
-                setActivePreset(null);
+                clearPreset();
               }}
               options={FRICTION_OPTIONS}
             />
@@ -163,9 +193,31 @@ export function HandoffTester() {
               value={barrier}
               onChange={(v) => {
                 setBarrier(v);
-                setActivePreset(null);
+                clearPreset();
               }}
-              options={BARRIER_OPTIONS}
+              options={LMH}
+            />
+          </DarkField>
+
+          <DarkField label="Support clarity">
+            <Segmented
+              value={clarity}
+              onChange={(v) => {
+                setClarity(v);
+                clearPreset();
+              }}
+              options={LMH}
+            />
+          </DarkField>
+
+          <DarkField label="Hope / expectancy">
+            <Segmented
+              value={hope}
+              onChange={(v) => {
+                setHope(v);
+                clearPreset();
+              }}
+              options={LMH}
             />
           </DarkField>
 
@@ -174,7 +226,7 @@ export function HandoffTester() {
               value={missedStep ? 1 : 0}
               onChange={(v) => {
                 setMissedStep(v === 1);
-                setActivePreset(null);
+                clearPreset();
               }}
               options={[
                 { value: 0, label: "No" },
@@ -255,6 +307,12 @@ export function HandoffTester() {
           >
             {result.nextMove}
           </DarkOutput>
+
+          <div className="mt-3 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[10px] text-slate-400 leading-relaxed">
+            Demo-only · simulated confidence:{" "}
+            <span className="text-slate-200 font-medium">{result.confidence}</span>. Rule-based and
+            uncalibrated — not validated against real handoff outcomes.
+          </div>
         </div>
       </div>
 

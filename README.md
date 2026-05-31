@@ -43,9 +43,11 @@
 
 ## Overview
 
-Handoff Atlas (prior/internal name: *ContinuityIQ-DT / Connect Flow IQ*) is a **care-handoff intelligence system** for predicting and preventing mental-health care disengagement. It models where care-continuity risk is forming across the full pathway — from pre-care hesitation through post-discharge follow-up — and gives a licensed clinician transparent, mechanism-level rationale plus a **clinician-reviewed** next move that is never auto-executed.
+Handoff Atlas (prior/internal name: _ContinuityIQ-DT / Connect Flow IQ_) is a **care-handoff intelligence system** for predicting and preventing mental-health care disengagement. It models where care-continuity risk is forming across the full pathway — from pre-care hesitation through post-discharge follow-up — and gives a licensed clinician transparent, mechanism-level rationale plus a **clinician-reviewed** next move that is never auto-executed.
 
 > **Most systems record the missed appointment _after_ it happens. Handoff Atlas models the handoff _before_ it fails.**
+
+It is shared publicly as a **synthetic demo**: anyone can open the site, understand it in seconds, interact with the **"Test a handoff"** simulator, try example presets, and share the link — no credentials, no Supabase, and no real data required.
 
 The current engine is **fully rule-based, deterministic, and clinician-auditable**. The repository also documents a phased research and biostatistics roadmap that would move the prototype toward validated, evaluated modeling under clinical supervision.
 
@@ -82,14 +84,14 @@ All clients, check-ins, scores, mechanisms, and analytics are **synthetic/demo o
 
 > _Placeholder — add screenshots / GIFs here before publishing. Drop images into `docs/screenshots/` and the paths below will render._
 
-| View | Screenshot |
-|---|---|
-| Overview (landing) | `docs/screenshots/overview.png` |
-| Clinician dashboard | `docs/screenshots/dashboard.png` |
-| Client record + Case Inspector | `docs/screenshots/client.png` |
-| CDFS check-in | `docs/screenshots/checkin.png` |
-| Research analytics | `docs/screenshots/analytics.png` |
-| Computational model | `docs/screenshots/model.png` |
+| View                           | Screenshot                       |
+| ------------------------------ | -------------------------------- |
+| Overview (landing)             | `docs/screenshots/overview.png`  |
+| Clinician dashboard            | `docs/screenshots/dashboard.png` |
+| Client record + Case Inspector | `docs/screenshots/client.png`    |
+| CDFS check-in                  | `docs/screenshots/checkin.png`   |
+| Research analytics             | `docs/screenshots/analytics.png` |
+| Computational model            | `docs/screenshots/model.png`     |
 
 ---
 
@@ -243,18 +245,18 @@ The dev server runs at **http://localhost:8080/**.
 
 Available routes:
 
-| Route | Page |
-|---|---|
-| `/` | Overview / landing |
-| `/dashboard` | Clinician command center (Pathway Canvas) |
-| `/clients/$id` | Client record |
-| `/checkin` | CDFS check-in |
-| `/simulator` | Handoff Failure Simulator |
-| `/analytics` | Handoff Intelligence (analytics) |
-| `/data` | Real-World Data Layer |
-| `/model` | Computational model |
-| `/research` | Research protocol |
-| `/admin` | Admin & ethics settings |
+| Route          | Page                                      |
+| -------------- | ----------------------------------------- |
+| `/`            | Overview / landing                        |
+| `/dashboard`   | Clinician command center (Pathway Canvas) |
+| `/clients/$id` | Client record                             |
+| `/checkin`     | CDFS check-in                             |
+| `/simulator`   | Handoff Failure Simulator                 |
+| `/analytics`   | Handoff Intelligence (analytics)          |
+| `/data`        | Real-World Data Layer                     |
+| `/model`       | Computational model                       |
+| `/research`    | Research protocol                         |
+| `/admin`       | Admin & ethics settings                   |
 
 ### Other commands
 
