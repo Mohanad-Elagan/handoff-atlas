@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/SiteLayout";
 import { PathwayCanvas } from "@/components/PathwayCanvas";
 import { RiskFingerprint } from "@/components/RiskFingerprint";
+import { HandoffTester } from "@/components/HandoffTester";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -166,6 +167,16 @@ function Landing() {
               post-discharge risk using synthetic cognitive-emotional friction data.
             </p>
 
+            <p className="mt-3 max-w-2xl text-sm text-slate-700 leading-relaxed border-l-2 border-sky-500 pl-3">
+              Most systems record the missed appointment <em>after</em> it happens. Handoff Atlas
+              models the handoff <strong>before</strong> it fails.
+            </p>
+
+            <p className="mt-3 text-xs text-slate-500">
+              Not a therapy chatbot, mood tracker, diagnostic screener, or EHR — a care-handoff
+              intelligence layer.
+            </p>
+
             <div className="mt-5 flex flex-wrap gap-2">
               <Button asChild size="sm" className="bg-slate-950 hover:bg-slate-800 text-white">
                 <Link to="/dashboard">
@@ -210,6 +221,11 @@ function Landing() {
               </Link>
             </div>
             <PathwayCanvas data={DEMO_PATHWAY} />
+          </div>
+
+          {/* === Test a handoff — instant synthetic demo interaction === */}
+          <div className="mt-4">
+            <HandoffTester />
           </div>
 
           {/* === Three explanation blocks === */}

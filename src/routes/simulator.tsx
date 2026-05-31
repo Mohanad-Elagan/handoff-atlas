@@ -7,14 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Gauge, MapPin, Lightbulb, ArrowRight, AlertTriangle } from "lucide-react";
-import {
-  STAGES,
-  StageKey,
-  MechanismKey,
-  MECHANISM_LABEL,
-  MECHANISM_ACTION,
-  riskColor,
-} from "@/lib/cdfs";
+import { STAGES, StageKey, MechanismKey, MECHANISM_LABEL, riskColor } from "@/lib/cdfs";
+import { simulateHandoff, LEVELS } from "@/lib/handoff";
 
 export const Route = createFileRoute("/simulator")({
   component: SimulatorPage,
@@ -32,58 +26,6 @@ export const Route = createFileRoute("/simulator")({
 
 const MECH_KEYS = Object.keys(MECHANISM_LABEL) as MechanismKey[];
 
-// --- Prototype rule-based scoring (synthetic, NOT validated prediction) ---
-const STAGE_BASE: Record<StageKey, number> = {
-  pre_clinical: 30,
-  counseling: 28,
-  active_clinical: 26,
-  referral_transition: 42, // the handoff itself is the danger zone
-  post_clinical: 34,
-};
-
-const MECH_WEIGHT: Record<MechanismKey, number> = {
-  clarity: 12,
-  fit_alliance: 10,
-  emotional_avoidance: 14,
-  executive_function: 16,
-  practical_barrier: 16,
-  hope_expectancy: 12,
-  relapse_warning: 18,
-};
-
-const STAGE_FAILURE_POINT: Record<StageKey, string> = {
-  pre_clinical: "Booking and showing up to the first intake appointment",
-  counseling: "Returning for the next counseling session",
-  active_clinical: "The between-session step or scheduled return visit",
-  referral_transition: "The referral handoff to the receiving provider",
-  post_clinical: "Post-discharge follow-up or booster contact",
-};
-
-const MECH_EXPLAIN: Record<MechanismKey, string> = {
-  clarity:
-    "The next step is unclear. When a person cannot picture exactly what to do next, the handoff stalls even when motivation is high.",
-  fit_alliance:
-    "Weak fit or alliance reduces the pull to return — the person does not feel the support matches what they need.",
-  emotional_avoidance:
-    "Emotional avoidance makes the next step feel aversive, so it is quietly postponed rather than openly refused.",
-  executive_function:
-    "Executive-function friction (planning, organizing, remembering) collides with the logistics of the next step.",
-  practical_barrier:
-    "Practical barriers — cost, transport, scheduling, insurance — block the next step regardless of intent.",
-  hope_expectancy:
-    "Low hope or expectancy lowers the perceived payoff of continuing, so effort drops right at the handoff.",
-  relapse_warning:
-    "Emerging warning signs (sleep, isolation, rumination) tend to co-occur with withdrawal from re-contact.",
-};
-
-const LEVELS = [
-  { v: 0, label: "None" },
-  { v: 1, label: "Slight" },
-  { v: 2, label: "Moderate" },
-  { v: 3, label: "High" },
-  { v: 4, label: "Very high" },
-];
-
 function SimulatorPage() {
   const [stage, setStage] = useState<StageKey>("referral_transition");
   const [primary, setPrimary] = useState<MechanismKey>("practical_barrier");
@@ -93,38 +35,10 @@ function SimulatorPage() {
   const [clarity, setClarity] = useState(1); // higher = clearer support (reduces risk)
   const [hope, setHope] = useState(2); // higher = more hope (reduces risk)
 
-  const result = useMemo(() => {
-    const raw =
-      STAGE_BASE[stage] +
-      MECH_WEIGHT[primary] +
-      MECH_WEIGHT[secondary] * 0.5 +
-      barrier * 4 +
-      (missedStep ? 12 : 0) +
-      (4 - clarity) * 2.5 +
-      (4 - hope) * 2.5;
-    const risk = Math.max(0, Math.min(100, Math.round(raw)));
-    const category: "low" | "moderate" | "high" =
-      risk < 35 ? "low" : risk < 65 ? "moderate" : "high";
-
-    // Simulated confidence widens when signals disagree or inputs are extreme.
-    const spread = Math.abs(MECH_WEIGHT[primary] - MECH_WEIGHT[secondary]);
-    const confidence = spread > 4 ? "moderate" : "low";
-
-    // Build a fingerprint from the inputs for the signature visual.
-    const mechanisms: Record<MechanismKey, number> = {
-      clarity: 4 - clarity,
-      fit_alliance: 1.2,
-      emotional_avoidance: 1.4,
-      executive_function: 1.4,
-      practical_barrier: barrier,
-      hope_expectancy: 4 - hope,
-      relapse_warning: 1.0,
-    };
-    mechanisms[primary] = Math.max(mechanisms[primary], 3.2);
-    mechanisms[secondary] = Math.max(mechanisms[secondary], 2.4);
-
-    return { risk, category, confidence, mechanisms };
-  }, [stage, primary, secondary, barrier, missedStep, clarity, hope]);
+  const result = useMemo(
+    () => simulateHandoff({ stage, primary, secondary, barrier, clarity, hope, missedStep }),
+    [stage, primary, secondary, barrier, missedStep, clarity, hope],
+  );
 
   const scoreColor =
     result.category === "high"
@@ -282,7 +196,7 @@ function SimulatorPage() {
               icon={<MapPin className="h-4 w-4 text-rose-600" />}
               title="Most likely failure point"
             >
-              {STAGE_FAILURE_POINT[stage]}
+              {result.failurePoint}
             </OutputRow>
 
             <OutputRow
@@ -290,7 +204,7 @@ function SimulatorPage() {
               title="Mechanism explanation"
             >
               <span className="font-medium text-slate-900">{MECHANISM_LABEL[primary]}</span> is the
-              dominant signal. {MECH_EXPLAIN[primary]} Secondary friction —{" "}
+              dominant signal. {result.explanation} Secondary friction —{" "}
               <span className="font-medium text-slate-900">{MECHANISM_LABEL[secondary]}</span> —
               compounds the risk at this stage.
             </OutputRow>
@@ -299,8 +213,8 @@ function SimulatorPage() {
               icon={<Lightbulb className="h-4 w-4 text-sky-600" />}
               title="Recommended clinician-reviewed next move"
             >
-              {MECHANISM_ACTION[primary]} A clinician reviews and approves any follow-up — the
-              system never auto-executes.
+              {result.nextMove} A clinician reviews and approves any follow-up — the system never
+              auto-executes.
             </OutputRow>
 
             <Card className="border-slate-200 bg-slate-50/60">
