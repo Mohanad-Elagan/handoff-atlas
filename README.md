@@ -228,13 +228,28 @@ npm run build
 # Development-mode build: npm run build:dev
 ```
 
-Outputs a client bundle (`dist/client`) and an SSR/server bundle (`dist/server`).
+Outputs a client bundle (`dist/client`) and a deployable Cloudflare Worker SSR bundle (`dist/server`, including a generated `wrangler.json` and a `.wrangler/deploy/config.json` redirect that `wrangler` reads automatically).
 
 ## Deployment notes
 
-- The app is configured for **Cloudflare** via `@cloudflare/vite-plugin` and `wrangler.jsonc`; the SSR entry is wrapped by `src/server.ts`.
-- **Public demo deployment:** you can deploy with **no environment variables** — the app detects the missing credentials and runs in Synthetic Demo Mode (built-in synthetic data, no network calls). This is the recommended setup for a portfolio link.
-- **Connected deployment:** to back the app with your own Supabase project, provide the same Supabase environment variables in your hosting provider's secret store. Do **not** commit `.env`.
+This is a **TanStack Start SSR app** that builds to a **Cloudflare Worker** (via the Nitro `cloudflare-module` preset, enabled by `nitro: true` in `vite.config.ts`). It is **not** a static site — there is no static `index.html`; HTML is server-rendered by the Worker. Plain static hosts (e.g. zero-config Vercel/Netlify) are therefore **not** a drop-in target without a platform-specific server adapter.
+
+### Deploy to Cloudflare Workers
+
+```bash
+npm install
+npm run build          # emits the deployable Worker + generated wrangler config
+npx wrangler login     # one-time, authenticates the Cloudflare CLI
+npm run deploy         # = wrangler deploy
+```
+
+`npm run build` must run **before** deploying: the build generates the Worker bundle and a `.wrangler/deploy/config.json` redirect, so `wrangler deploy` picks up the built output automatically (the `main` in the root `wrangler.jsonc` is intentionally overridden by the generated config). To preview the built Worker locally, run `npm run build` then `npm run preview:worker` (= `wrangler dev`).
+
+### Environment variables
+
+- **Public synthetic demo: none required.** Deploy with **no environment variables** and the app runs in Synthetic Demo Mode (built-in synthetic data, no network calls). This is the recommended setup for a portfolio link.
+- **Build the public demo without real `VITE_SUPABASE_*` variables.** `VITE_*` values are inlined into the client bundle at build time, so building with real values would ship them to the browser and switch the client out of demo mode. Leave them unset to keep the public demo synthetic-only.
+- **Connected instance (optional):** to back the app with your own Supabase project, set the Supabase variables (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID`) in your hosting provider's secret store. Do **not** commit `.env`.
 - Ensure Supabase **Row Level Security** policies are appropriate for your deployment. The bundled demo policies are intentionally permissive for a synthetic prototype and **must be tightened** before any non-synthetic use.
 
 ## Future work
