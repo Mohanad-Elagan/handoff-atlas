@@ -22,6 +22,7 @@
 - [Research protocol overview](#research-protocol-overview)
 - [Computational & statistical roadmap](#computational--statistical-roadmap)
 - [Tech stack](#tech-stack)
+- [Demo mode (no Supabase required)](#demo-mode-no-supabase-required)
 - [Setup](#setup)
 - [Local development](#local-development)
 - [Build](#build)
@@ -129,12 +130,23 @@ Planned quantitative modules (illustrated as "planned/future" in-app; **not yet 
 - **TypeScript** (strict mode)
 - Build/deploy target: **Cloudflare** (`@cloudflare/vite-plugin`, `wrangler.jsonc`)
 
+## Demo mode (no Supabase required)
+
+The app is **public-demo-safe**: if no Supabase environment variables are present, it automatically runs in **Synthetic Demo Mode** instead of crashing or attempting any network calls.
+
+- When credentials are missing, a built-in **in-memory synthetic cohort** (deterministically generated and scored with the same rule-based engine) is served through a drop-in stand-in for the Supabase client. No real database is contacted.
+- A **"Synthetic Demo Mode" banner** and a header indicator are shown on every page so it is always clear that the data is synthetic.
+- In-session interactions (adding a clinician note, marking a follow-up complete, submitting a check-in) work against the in-memory store, so the demo is fully clickable. Changes reset on reload.
+- This means you can deploy the app as a **public portfolio demo with no secrets configured at all**.
+
+To run a real (non-demo) instance backed by your own data, provide the Supabase variables described below; the app will detect them and use the real client automatically.
+
 ## Setup
 
 ### Prerequisites
 
 - **Node.js 20+** (or **Bun**)
-- A **Supabase** project (URL + publishable/anon key)
+- A **Supabase** project (URL + publishable/anon key) — **optional**; omit it to run in Demo Mode
 
 ### 1. Install dependencies
 
@@ -221,7 +233,8 @@ Outputs a client bundle (`dist/client`) and an SSR/server bundle (`dist/server`)
 ## Deployment notes
 
 - The app is configured for **Cloudflare** via `@cloudflare/vite-plugin` and `wrangler.jsonc`; the SSR entry is wrapped by `src/server.ts`.
-- Provide the same Supabase environment variables in your hosting provider's secret store. Do **not** commit `.env`.
+- **Public demo deployment:** you can deploy with **no environment variables** — the app detects the missing credentials and runs in Synthetic Demo Mode (built-in synthetic data, no network calls). This is the recommended setup for a portfolio link.
+- **Connected deployment:** to back the app with your own Supabase project, provide the same Supabase environment variables in your hosting provider's secret store. Do **not** commit `.env`.
 - Ensure Supabase **Row Level Security** policies are appropriate for your deployment. The bundled demo policies are intentionally permissive for a synthetic prototype and **must be tightened** before any non-synthetic use.
 
 ## Future work

@@ -1,7 +1,27 @@
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { Link } from "@tanstack/react-router";
-import { Activity, ShieldCheck } from "lucide-react";
+import { Activity, ShieldCheck, FlaskConical } from "lucide-react";
+import { isDemoMode } from "@/integrations/supabase/client";
+
+export function DemoModeBanner() {
+  if (!isDemoMode) return null;
+  return (
+    <div
+      role="status"
+      className="border-b border-amber-200 bg-amber-50 px-4 sm:px-6 py-2 text-amber-900"
+    >
+      <div className="mx-auto max-w-7xl flex items-center gap-2 text-xs">
+        <FlaskConical className="h-3.5 w-3.5 shrink-0" aria-hidden />
+        <p className="leading-relaxed">
+          <span className="font-semibold uppercase tracking-wide">Synthetic Demo Mode</span> —
+          running on built-in synthetic data only. No Supabase connection, no real data, and no
+          network calls. Edits (notes, follow-ups) are kept in memory for this session.
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export function SiteFooter() {
   return (
@@ -51,15 +71,27 @@ export function PageShell({
             <div className="ml-auto flex items-center gap-3 text-[11px] text-slate-500">
               <span className="hidden sm:inline-flex items-center gap-1.5 font-mono">
                 <span className="relative inline-flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 animate-ping" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <span
+                    className={
+                      "absolute inline-flex h-full w-full rounded-full opacity-60 animate-ping " +
+                      (isDemoMode ? "bg-amber-400" : "bg-emerald-400")
+                    }
+                  />
+                  <span
+                    className={
+                      "relative inline-flex h-1.5 w-1.5 rounded-full " +
+                      (isDemoMode ? "bg-amber-500" : "bg-emerald-500")
+                    }
+                  />
                 </span>
-                pathway online
+                {isDemoMode ? "demo mode" : "pathway online"}
               </span>
               <span className="hidden sm:inline text-slate-300">·</span>
               <span className="hidden sm:inline">synthetic cohort · n=22</span>
             </div>
           </header>
+
+          <DemoModeBanner />
 
           {(title || eyebrow || description || actions) && (
             <div className="border-b border-slate-200 bg-white">
