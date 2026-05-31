@@ -8,7 +8,6 @@ import {
   ClipboardList,
   LayoutDashboard,
   ArrowRight,
-  Activity,
   AlertTriangle,
   Compass,
   Shuffle,
@@ -47,16 +46,6 @@ const DEMO_PATHWAY = [
   { key: "referral_transition" as const, count: 3, risk: 71 },
   { key: "post_clinical" as const, count: 3, risk: 47 },
 ];
-
-const DEMO_FINGERPRINT = {
-  clarity: 1.2,
-  fit_alliance: 1.6,
-  emotional_avoidance: 2.4,
-  executive_function: 3.1,
-  practical_barrier: 1.8,
-  hope_expectancy: 2.0,
-  relapse_warning: 1.4,
-};
 
 type DemoCase = {
   id: string;
@@ -150,99 +139,66 @@ function Landing() {
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-[360px] w-[720px] rounded-full bg-sky-200/30 blur-3xl -z-10" />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-8 sm:pt-10 pb-6">
-          <div className="grid gap-6 lg:gap-8 lg:grid-cols-[1.05fr_1fr] items-center">
-            <div>
-              <Badge
-                variant="outline"
-                className="rounded-full bg-white border-slate-200 text-slate-700 text-[10px] tracking-wider uppercase"
-              >
-                <span className="inline-flex h-1.5 w-1.5 rounded-full bg-sky-500 mr-1.5" />
-                Handoff Atlas · care-handoff intelligence · v0.5
-              </Badge>
+          {/* Intro — win the first 5 seconds */}
+          <div className="max-w-3xl">
+            <Badge
+              variant="outline"
+              className="rounded-full bg-white border-slate-200 text-slate-700 text-[10px] tracking-wider uppercase"
+            >
+              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-sky-500 mr-1.5" />
+              Handoff Atlas · care-handoff intelligence
+            </Badge>
 
-              <h1 className="mt-3 text-[26px] sm:text-[34px] lg:text-[38px] font-semibold tracking-tight text-slate-950 leading-[1.12] text-balance">
-                Disengagement is not a single event.{" "}
-                <span className="inline-block">
-                  <span className="text-slate-500">It is a </span>
-                  <span className="bg-gradient-to-r from-sky-700 to-indigo-700 bg-clip-text text-transparent">
-                    pathway&nbsp;failure
-                  </span>
-                  .
-                </span>
-              </h1>
+            <p className="mt-3 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-slate-500 font-semibold">
+              Disengagement is not a single event. It is a pathway failure.
+            </p>
 
-              <p className="mt-4 text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
-                <span className="text-slate-900 font-medium">Handoff Atlas</span> is a data-driven
-                map of where mental-health care breaks — and how to keep people connected. It models{" "}
-                <span className="text-slate-900 font-medium">care-handoff failure</span> across the
-                pathway and surfaces the{" "}
-                <span className="text-slate-900 font-medium">cognitive-emotional friction</span>{" "}
-                forming before the person disappears from the chart.
-              </p>
-              <p className="mt-3 text-sm text-slate-700 max-w-xl leading-relaxed border-l-2 border-sky-500 pl-3">
-                Most systems record the missed appointment <em>after</em> it happens. Handoff Atlas
-                models the handoff <strong>before</strong> it fails.
-              </p>
+            <h1 className="mt-2 text-[30px] sm:text-[40px] lg:text-[46px] font-semibold tracking-tight text-slate-950 leading-[1.07] text-balance">
+              Find where mental-health care breaks{" "}
+              <span className="bg-gradient-to-r from-sky-700 to-indigo-700 bg-clip-text text-transparent">
+                before the person disappears
+              </span>
+              .
+            </h1>
 
-              <div className="mt-5 flex flex-wrap gap-2">
-                <Button asChild size="sm" className="bg-slate-950 hover:bg-slate-800 text-white">
-                  <Link to="/dashboard">
-                    <LayoutDashboard className="h-4 w-4" /> Open command center
-                  </Link>
-                </Button>
-                <Button asChild size="sm" variant="outline" className="border-slate-300">
-                  <Link to="/checkin">
-                    <ClipboardList className="h-4 w-4" /> Run a check-in
-                  </Link>
-                </Button>
-                <Button asChild size="sm" variant="ghost" className="text-slate-700">
-                  <Link to="/research">
-                    Research protocol <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </Button>
-              </div>
+            <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+              Handoff Atlas maps pre-care hesitation, counseling engagement, referral failure, and
+              post-discharge risk using synthetic cognitive-emotional friction data.
+            </p>
 
-              <div className="mt-6 grid grid-cols-3 max-w-md gap-3 text-xs">
-                <Metric k="5" v="pathway stages" />
-                <Metric k="7" v="friction mechanisms" />
-                <Metric k="60–90s" v="check-in" />
-              </div>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Button asChild size="sm" className="bg-slate-950 hover:bg-slate-800 text-white">
+                <Link to="/dashboard">
+                  <LayoutDashboard className="h-4 w-4" /> Open command center
+                </Link>
+              </Button>
+              <Button asChild size="sm" variant="outline" className="border-slate-300">
+                <Link to="/checkin">
+                  <ClipboardList className="h-4 w-4" /> Run a check-in
+                </Link>
+              </Button>
+              <Button asChild size="sm" variant="ghost" className="text-slate-700">
+                <Link to="/simulator">
+                  Try the simulator <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </Button>
             </div>
 
-            {/* Hero fingerprint card — closer to hero text */}
-            <div className="relative">
-              <div className="absolute -inset-4 -z-10 bg-gradient-to-tr from-sky-100/40 via-transparent to-indigo-100/40 rounded-3xl blur-2xl" />
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_0_rgba(15,23,42,0.04),0_20px_50px_-30px_rgba(15,23,42,0.25)]">
-                <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-slate-500">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Activity className="h-3 w-3 text-sky-600" /> Risk fingerprint · demo
-                  </span>
-                  <span className="font-mono">CLIENT-DEMO-04</span>
-                </div>
-                <div className="mt-1">
-                  <RiskFingerprint
-                    mechanisms={DEMO_FINGERPRINT}
-                    primary="executive_function"
-                    secondary="emotional_avoidance"
-                    size={260}
-                  />
-                </div>
-                <div className="mt-1 rounded-lg border border-sky-100 bg-sky-50/60 px-3 py-2 text-[11px] text-slate-700 leading-snug">
-                  Executive-function friction is the dominant signal — clinician-reviewed
-                  suggestion: reminder + one-click scheduling.
-                </div>
-              </div>
+            <div className="mt-6 grid grid-cols-3 max-w-md gap-3 text-xs">
+              <Metric k="5" v="pathway stages" />
+              <Metric k="7" v="friction signals" />
+              <Metric k="60–90s" v="check-in" />
             </div>
           </div>
 
-          {/* === Pathway Intelligence Canvas (signature visual) === */}
-          <div className="mt-8 rounded-2xl border border-[var(--line-hairline)] bg-white p-4 sm:p-5 relative">
+          {/* === Pathway Canvas — main visual centerpiece === */}
+          <div className="mt-7 rounded-2xl border border-[var(--line-hairline)] bg-white p-4 sm:p-5 relative shadow-[0_1px_0_rgba(15,23,42,0.04),0_24px_60px_-40px_rgba(15,23,42,0.25)]">
             <div className="flex flex-wrap items-end justify-between gap-2 mb-3">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
                   Care Pathway Intelligence Canvas
                 </p>
-                <h2 className="text-base font-semibold text-slate-900 mt-0.5">
+                <h2 className="text-base sm:text-lg font-semibold text-slate-900 mt-0.5">
                   Where is care continuity breaking right now?
                 </h2>
               </div>
@@ -254,23 +210,25 @@ function Landing() {
               </Link>
             </div>
             <PathwayCanvas data={DEMO_PATHWAY} />
-            <div className="mt-3 grid sm:grid-cols-3 gap-2">
-              <GuidedStep
-                n="01"
-                title="A care transition"
-                body="A person reaches a step in the pathway — first appointment, referral, post-discharge."
-              />
-              <GuidedStep
-                n="02"
-                title="Cognitive-emotional friction"
-                body="Clarity, fit, avoidance, executive load, practical barriers, hope, or relapse signals emerge."
-              />
-              <GuidedStep
-                n="03"
-                title="Clinician-reviewed next move"
-                body="The system surfaces a mechanism-matched action a clinician can approve, never auto-execute."
-              />
-            </div>
+          </div>
+
+          {/* === Three explanation blocks === */}
+          <div className="mt-4 grid gap-3 md:grid-cols-3">
+            <Pillar icon={<Compass className="h-4 w-4" />} title="Where care breaks">
+              Every step — first appointment, return visit, referral, post-discharge — is a handoff
+              where people quietly fall out of care.
+            </Pillar>
+            <Pillar icon={<AlertTriangle className="h-4 w-4" />} title="Why the handoff may fail">
+              A short check-in surfaces the friction behind a stalled step: an unclear next move,
+              avoidance, planning overload, practical barriers, or fading hope.
+            </Pillar>
+            <Pillar
+              icon={<CheckCircle2 className="h-4 w-4" />}
+              title="What clinician-reviewed action comes next"
+            >
+              Handoff Atlas suggests a matched next move a clinician reviews and approves — it never
+              acts on its own.
+            </Pillar>
           </div>
         </div>
       </section>
@@ -501,16 +459,24 @@ function Metric({ k, v }: { k: string; v: string }) {
   );
 }
 
-function GuidedStep({ n, title, body }: { n: string; title: string; body: string }) {
+function Pillar({
+  icon,
+  title,
+  children,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="rounded-lg border border-[var(--line-hairline)] bg-[var(--surface-canvas)] p-3">
-      <div className="flex items-baseline gap-2">
-        <span className="font-mono text-[10px] text-[var(--ink-slate)] tracking-[0.18em]">
-          §{n}
+    <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <div className="flex items-center gap-2">
+        <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-slate-100 text-sky-700">
+          {icon}
         </span>
-        <span className="text-[13px] font-semibold text-[var(--ink-navy)]">{title}</span>
+        <span className="text-sm font-semibold text-slate-900 leading-tight">{title}</span>
       </div>
-      <p className="mt-1 text-[12px] leading-snug text-slate-600">{body}</p>
+      <p className="mt-2 text-xs text-slate-600 leading-relaxed">{children}</p>
     </div>
   );
 }
