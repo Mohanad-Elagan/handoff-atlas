@@ -59,7 +59,7 @@ export interface HandoffInput {
   primary: MechanismKey;
   secondary?: MechanismKey;
   barrier: number; // 0-4
-  clarity: number; // 0-4, higher = clearer support (reduces risk)
+  clarity?: number; // 0-4, higher = clearer support (reduces risk); defaults to neutral
   hope?: number; // 0-4, higher = more hope (reduces risk); defaults to neutral
   missedStep: boolean;
 }
@@ -75,7 +75,8 @@ export interface HandoffResult {
 }
 
 export function simulateHandoff(input: HandoffInput): HandoffResult {
-  const { stage, primary, secondary, barrier, clarity, missedStep } = input;
+  const { stage, primary, secondary, barrier, missedStep } = input;
+  const clarity = input.clarity ?? 2;
   const hope = input.hope ?? 2;
 
   const secondaryContribution = secondary ? MECH_WEIGHT[secondary] * 0.5 : 0;

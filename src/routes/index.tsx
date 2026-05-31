@@ -1,13 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageShell } from "@/components/SiteLayout";
+import { SiteFooter } from "@/components/SiteLayout";
 import { PathwayCanvas } from "@/components/PathwayCanvas";
 import { RiskFingerprint } from "@/components/RiskFingerprint";
 import { HandoffTester } from "@/components/HandoffTester";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
-  ClipboardList,
-  LayoutDashboard,
   ArrowRight,
   AlertTriangle,
   Compass,
@@ -133,119 +130,90 @@ const DEMO_CASES: DemoCase[] = [
 
 function Landing() {
   return (
-    <PageShell>
-      {/* === HERO === */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-white via-[#f5f7fb] to-white" />
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-[360px] w-[720px] rounded-full bg-sky-200/30 blur-3xl -z-10" />
+    <div className="min-h-screen bg-white">
+      {/* ===== SIMULATOR-FIRST HERO (dark) ===== */}
+      <header className="relative overflow-hidden bg-slate-950 text-slate-100">
+        {/* electric-blue glow accents */}
+        <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[460px] w-[820px] rounded-full bg-sky-500/20 blur-[120px]" />
+        <div className="pointer-events-none absolute top-24 right-0 h-[300px] w-[300px] rounded-full bg-indigo-500/10 blur-[100px]" />
 
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-8 sm:pt-10 pb-6">
-          {/* Intro — win the first 5 seconds */}
-          <div className="max-w-3xl">
-            <Badge
-              variant="outline"
-              className="rounded-full bg-white border-slate-200 text-slate-700 text-[10px] tracking-wider uppercase"
-            >
-              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-sky-500 mr-1.5" />
-              Handoff Atlas · care-handoff intelligence
-            </Badge>
+        <TopNav />
 
-            <p className="mt-3 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-slate-500 font-semibold">
-              Disengagement is not a single event. It is a pathway failure.
-            </p>
+        <div className="relative mx-auto max-w-5xl px-4 sm:px-6 pt-10 sm:pt-12 pb-12 text-center">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-sky-300/90 font-semibold">
+            Disengagement is not a single event. It is a pathway failure.
+          </p>
 
-            <h1 className="mt-2 text-[30px] sm:text-[40px] lg:text-[46px] font-semibold tracking-tight text-slate-950 leading-[1.07] text-balance">
-              Find where mental-health care breaks{" "}
-              <span className="bg-gradient-to-r from-sky-700 to-indigo-700 bg-clip-text text-transparent">
-                before the person disappears
-              </span>
-              .
-            </h1>
+          <h1 className="mt-3 text-[32px] sm:text-[44px] lg:text-[52px] font-semibold tracking-tight text-white leading-[1.05] text-balance">
+            Simulate a care handoff{" "}
+            <span className="bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">
+              before it fails
+            </span>
+            .
+          </h1>
 
-            <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
-              Handoff Atlas maps pre-care hesitation, counseling engagement, referral failure, and
-              post-discharge risk using synthetic cognitive-emotional friction data.
-            </p>
+          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
+            Select a pathway stage and friction pattern. Handoff Atlas estimates synthetic
+            handoff-failure risk, shows why the next step may break, and surfaces a
+            clinician-reviewed next move.
+          </p>
 
-            <p className="mt-3 max-w-2xl text-sm text-slate-700 leading-relaxed border-l-2 border-sky-500 pl-3">
-              Most systems record the missed appointment <em>after</em> it happens. Handoff Atlas
-              models the handoff <strong>before</strong> it fails.
-            </p>
-
-            <p className="mt-3 text-xs text-slate-500">
-              Not a therapy chatbot, mood tracker, diagnostic screener, or EHR — a care-handoff
-              intelligence layer.
-            </p>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              <Button asChild size="sm" className="bg-slate-950 hover:bg-slate-800 text-white">
-                <Link to="/dashboard">
-                  <LayoutDashboard className="h-4 w-4" /> Open command center
-                </Link>
-              </Button>
-              <Button asChild size="sm" variant="outline" className="border-slate-300">
-                <Link to="/checkin">
-                  <ClipboardList className="h-4 w-4" /> Run a check-in
-                </Link>
-              </Button>
-              <Button asChild size="sm" variant="ghost" className="text-slate-700">
-                <Link to="/simulator">
-                  Try the simulator <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </Button>
-            </div>
-
-            <div className="mt-6 grid grid-cols-3 max-w-md gap-3 text-xs">
-              <Metric k="5" v="pathway stages" />
-              <Metric k="7" v="friction signals" />
-              <Metric k="60–90s" v="check-in" />
-            </div>
-          </div>
-
-          {/* === Pathway Canvas — main visual centerpiece === */}
-          <div className="mt-7 rounded-2xl border border-[var(--line-hairline)] bg-white p-4 sm:p-5 relative shadow-[0_1px_0_rgba(15,23,42,0.04),0_24px_60px_-40px_rgba(15,23,42,0.25)]">
-            <div className="flex flex-wrap items-end justify-between gap-2 mb-3">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-                  Care Pathway Intelligence Canvas
-                </p>
-                <h2 className="text-base sm:text-lg font-semibold text-slate-900 mt-0.5">
-                  Where is care continuity breaking right now?
-                </h2>
-              </div>
-              <Link
-                to="/dashboard"
-                className="text-xs text-sky-700 hover:text-sky-900 inline-flex items-center gap-1"
-              >
-                Open dashboard <ArrowRight className="h-3 w-3" />
-              </Link>
-            </div>
-            <PathwayCanvas data={DEMO_PATHWAY} />
-          </div>
-
-          {/* === Test a handoff — instant synthetic demo interaction === */}
-          <div className="mt-4">
+          {/* Simulator */}
+          <div className="mt-7">
             <HandoffTester />
           </div>
 
-          {/* === Three explanation blocks === */}
-          <div className="mt-4 grid gap-3 md:grid-cols-3">
-            <Pillar icon={<Compass className="h-4 w-4" />} title="Where care breaks">
-              Every step — first appointment, return visit, referral, post-discharge — is a handoff
-              where people quietly fall out of care.
-            </Pillar>
-            <Pillar icon={<AlertTriangle className="h-4 w-4" />} title="Why the handoff may fail">
-              A short check-in surfaces the friction behind a stalled step: an unclear next move,
-              avoidance, planning overload, practical barriers, or fading hope.
-            </Pillar>
-            <Pillar
-              icon={<CheckCircle2 className="h-4 w-4" />}
-              title="What clinician-reviewed action comes next"
-            >
-              Handoff Atlas suggests a matched next move a clinician reviews and approves — it never
-              acts on its own.
-            </Pillar>
+          {/* Status badges */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+            <StatusBadge tone="amber" label="Synthetic demo mode" />
+            <StatusBadge tone="sky" label="CDFS friction scale ready" />
+            <StatusBadge tone="emerald" label="Pathway model online" />
+            <StatusBadge tone="slate" label="No real client data" />
           </div>
+        </div>
+      </header>
+
+      {/* === Three explanation blocks === */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
+        <div className="grid gap-3 md:grid-cols-3">
+          <Pillar icon={<Compass className="h-4 w-4" />} title="Where care breaks">
+            Every step — first appointment, return visit, referral, post-discharge — is a handoff
+            where people quietly fall out of care.
+          </Pillar>
+          <Pillar icon={<AlertTriangle className="h-4 w-4" />} title="Why the handoff may fail">
+            A short check-in surfaces the friction behind a stalled step: an unclear next move,
+            avoidance, planning overload, practical barriers, or fading hope.
+          </Pillar>
+          <Pillar
+            icon={<CheckCircle2 className="h-4 w-4" />}
+            title="What clinician-reviewed action comes next"
+          >
+            Handoff Atlas suggests a matched next move a clinician reviews and approves — it never
+            acts on its own.
+          </Pillar>
+        </div>
+      </section>
+
+      {/* === PATHWAY CANVAS (signature visual, below the fold) === */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-4">
+        <div className="rounded-2xl border border-[var(--line-hairline)] bg-white p-4 sm:p-5 relative shadow-[0_1px_0_rgba(15,23,42,0.04),0_24px_60px_-40px_rgba(15,23,42,0.25)]">
+          <div className="flex flex-wrap items-end justify-between gap-2 mb-3">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
+                Care Pathway Intelligence Canvas
+              </p>
+              <h2 className="text-base sm:text-lg font-semibold text-slate-900 mt-0.5">
+                Where is care continuity breaking right now?
+              </h2>
+            </div>
+            <Link
+              to="/dashboard"
+              className="text-xs text-sky-700 hover:text-sky-900 inline-flex items-center gap-1"
+            >
+              Open dashboard <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
+          <PathwayCanvas data={DEMO_PATHWAY} />
         </div>
       </section>
 
@@ -444,7 +412,66 @@ function Landing() {
           </div>
         </div>
       </section>
-    </PageShell>
+
+      <SiteFooter />
+    </div>
+  );
+}
+
+function TopNav() {
+  const navClass =
+    "hidden sm:inline-block rounded-md px-3 py-1.5 text-slate-300 hover:text-white hover:bg-white/5 transition-colors";
+  return (
+    <nav className="relative z-10 border-b border-white/10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight text-white">
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-sky-500/20 ring-1 ring-sky-400/30">
+            <span className="h-2 w-2 rounded-full bg-sky-400" />
+          </span>
+          Handoff Atlas
+        </Link>
+        <div className="flex items-center gap-1 text-sm">
+          <a href="#test-a-handoff" className={navClass}>
+            Simulator
+          </a>
+          <Link to="/dashboard" className={navClass}>
+            Handoff Map
+          </Link>
+          <Link to="/analytics" className={navClass}>
+            Risk Pattern
+          </Link>
+          <Link to="/model" className={navClass}>
+            Research Model
+          </Link>
+          <Link to="/research" className={navClass}>
+            Protocol
+          </Link>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+function StatusBadge({
+  tone,
+  label,
+}: {
+  tone: "amber" | "sky" | "emerald" | "slate";
+  label: string;
+}) {
+  const dot =
+    tone === "amber"
+      ? "bg-amber-400"
+      : tone === "sky"
+        ? "bg-sky-400"
+        : tone === "emerald"
+          ? "bg-emerald-400"
+          : "bg-slate-400";
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-slate-300">
+      <span className={"h-1.5 w-1.5 rounded-full " + dot} />
+      {label}
+    </span>
   );
 }
 
@@ -462,15 +489,6 @@ function ProblemCard({
       <div className="font-mono text-[10px] tracking-[0.18em] text-sky-400">§{n}</div>
       <div className="mt-1 text-sm font-semibold text-white">{title}</div>
       <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">{children}</p>
-    </div>
-  );
-}
-
-function Metric({ k, v }: { k: string; v: string }) {
-  return (
-    <div className="border-l-2 border-sky-500 pl-3">
-      <div className="text-xl font-semibold text-slate-900 tabular-nums">{k}</div>
-      <div className="text-[10px] uppercase tracking-widest text-slate-500">{v}</div>
     </div>
   );
 }
