@@ -9,8 +9,10 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SimulatorRouteImport } from './routes/simulator'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ModelRouteImport } from './routes/model'
+import { Route as DataRouteImport } from './routes/data'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as CheckinRouteImport } from './routes/checkin'
 import { Route as AnalyticsRouteImport } from './routes/analytics'
@@ -18,6 +20,11 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ClientsIdRouteImport } from './routes/clients.$id'
 
+const SimulatorRoute = SimulatorRouteImport.update({
+  id: '/simulator',
+  path: '/simulator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResearchRoute = ResearchRouteImport.update({
   id: '/research',
   path: '/research',
@@ -26,6 +33,11 @@ const ResearchRoute = ResearchRouteImport.update({
 const ModelRoute = ModelRouteImport.update({
   id: '/model',
   path: '/model',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataRoute = DataRouteImport.update({
+  id: '/data',
+  path: '/data',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -65,8 +77,10 @@ export interface FileRoutesByFullPath {
   '/analytics': typeof AnalyticsRoute
   '/checkin': typeof CheckinRoute
   '/dashboard': typeof DashboardRoute
+  '/data': typeof DataRoute
   '/model': typeof ModelRoute
   '/research': typeof ResearchRoute
+  '/simulator': typeof SimulatorRoute
   '/clients/$id': typeof ClientsIdRoute
 }
 export interface FileRoutesByTo {
@@ -75,8 +89,10 @@ export interface FileRoutesByTo {
   '/analytics': typeof AnalyticsRoute
   '/checkin': typeof CheckinRoute
   '/dashboard': typeof DashboardRoute
+  '/data': typeof DataRoute
   '/model': typeof ModelRoute
   '/research': typeof ResearchRoute
+  '/simulator': typeof SimulatorRoute
   '/clients/$id': typeof ClientsIdRoute
 }
 export interface FileRoutesById {
@@ -86,8 +102,10 @@ export interface FileRoutesById {
   '/analytics': typeof AnalyticsRoute
   '/checkin': typeof CheckinRoute
   '/dashboard': typeof DashboardRoute
+  '/data': typeof DataRoute
   '/model': typeof ModelRoute
   '/research': typeof ResearchRoute
+  '/simulator': typeof SimulatorRoute
   '/clients/$id': typeof ClientsIdRoute
 }
 export interface FileRouteTypes {
@@ -98,8 +116,10 @@ export interface FileRouteTypes {
     | '/analytics'
     | '/checkin'
     | '/dashboard'
+    | '/data'
     | '/model'
     | '/research'
+    | '/simulator'
     | '/clients/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -108,8 +128,10 @@ export interface FileRouteTypes {
     | '/analytics'
     | '/checkin'
     | '/dashboard'
+    | '/data'
     | '/model'
     | '/research'
+    | '/simulator'
     | '/clients/$id'
   id:
     | '__root__'
@@ -118,8 +140,10 @@ export interface FileRouteTypes {
     | '/analytics'
     | '/checkin'
     | '/dashboard'
+    | '/data'
     | '/model'
     | '/research'
+    | '/simulator'
     | '/clients/$id'
   fileRoutesById: FileRoutesById
 }
@@ -129,13 +153,22 @@ export interface RootRouteChildren {
   AnalyticsRoute: typeof AnalyticsRoute
   CheckinRoute: typeof CheckinRoute
   DashboardRoute: typeof DashboardRoute
+  DataRoute: typeof DataRoute
   ModelRoute: typeof ModelRoute
   ResearchRoute: typeof ResearchRoute
+  SimulatorRoute: typeof SimulatorRoute
   ClientsIdRoute: typeof ClientsIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/simulator': {
+      id: '/simulator'
+      path: '/simulator'
+      fullPath: '/simulator'
+      preLoaderRoute: typeof SimulatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/research': {
       id: '/research'
       path: '/research'
@@ -148,6 +181,13 @@ declare module '@tanstack/react-router' {
       path: '/model'
       fullPath: '/model'
       preLoaderRoute: typeof ModelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data': {
+      id: '/data'
+      path: '/data'
+      fullPath: '/data'
+      preLoaderRoute: typeof DataRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -201,8 +241,10 @@ const rootRouteChildren: RootRouteChildren = {
   AnalyticsRoute: AnalyticsRoute,
   CheckinRoute: CheckinRoute,
   DashboardRoute: DashboardRoute,
+  DataRoute: DataRoute,
   ModelRoute: ModelRoute,
   ResearchRoute: ResearchRoute,
+  SimulatorRoute: SimulatorRoute,
   ClientsIdRoute: ClientsIdRoute,
 }
 export const routeTree = rootRouteImport

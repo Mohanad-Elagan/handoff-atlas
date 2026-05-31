@@ -39,7 +39,7 @@ function riskTone(r?: number) {
 }
 
 /**
- * The Pathway Canvas — signature visual of ContinuityIQ-DT.
+ * The Pathway Canvas — signature visual of Handoff Atlas.
  * Renders the full care continuum as connected nodes, handoff bridges,
  * and friction markers, with hover-revealed plain-language captions.
  */

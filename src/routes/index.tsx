@@ -23,18 +23,18 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "ContinuityIQ-DT — Clinical Pathway Command Center",
+        title: "Handoff Atlas — Mapping where mental-health care breaks",
       },
       {
         name: "description",
         content:
-          "A computational clinical-science prototype that maps care-continuity risk across the full mental-health pathway — pre-clinical, counseling, active clinical, referral, and post-clinical follow-up.",
+          "A data-driven map of where mental-health care breaks — and how to keep people connected. Handoff Atlas models care-handoff failure across the full pathway: pre-care hesitation, counseling, active clinical care, referral handoff, and post-clinical follow-up.",
       },
-      { property: "og:title", content: "ContinuityIQ-DT" },
+      { property: "og:title", content: "Handoff Atlas" },
       {
         property: "og:description",
         content:
-          "Disengagement is not a single event. It is a pathway failure. ContinuityIQ-DT models where, why, and how care continuity breaks.",
+          "Disengagement is not a single event. It is a pathway failure. Handoff Atlas models the handoff before it fails.",
       },
     ],
   }),
@@ -157,7 +157,7 @@ function Landing() {
                 className="rounded-full bg-white border-slate-200 text-slate-700 text-[10px] tracking-wider uppercase"
               >
                 <span className="inline-flex h-1.5 w-1.5 rounded-full bg-sky-500 mr-1.5" />
-                Clinical pathway command center · v0.4
+                Handoff Atlas · care-handoff intelligence · v0.5
               </Badge>
 
               <h1 className="mt-3 text-[26px] sm:text-[34px] lg:text-[38px] font-semibold tracking-tight text-slate-950 leading-[1.12] text-balance">
@@ -172,13 +172,16 @@ function Landing() {
               </h1>
 
               <p className="mt-4 text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
-                ContinuityIQ-DT is a clinician-supervised computational clinical-science platform
-                that maps{" "}
+                <span className="text-slate-900 font-medium">Handoff Atlas</span> is a data-driven
+                map of where mental-health care breaks — and how to keep people connected. It models{" "}
+                <span className="text-slate-900 font-medium">care-handoff failure</span> across the
+                pathway and surfaces the{" "}
                 <span className="text-slate-900 font-medium">cognitive-emotional friction</span>{" "}
-                across pre-clinical, counseling, active clinical, referral, and post-clinical care —
-                and surfaces where{" "}
-                <span className="text-slate-900 font-medium">care-continuity risk</span> is forming
-                before the person disappears from the chart.
+                forming before the person disappears from the chart.
+              </p>
+              <p className="mt-3 text-sm text-slate-700 max-w-xl leading-relaxed border-l-2 border-sky-500 pl-3">
+                Most systems record the missed appointment <em>after</em> it happens. Handoff Atlas
+                models the handoff <strong>before</strong> it fails.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-2">
@@ -272,6 +275,39 @@ function Landing() {
         </div>
       </section>
 
+      {/* === THE PROBLEM IN 30 SECONDS === */}
+      <section className="bg-slate-950 text-slate-100">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
+          <p className="text-[10px] uppercase tracking-[0.18em] text-sky-400 font-semibold">
+            The problem in 30 seconds
+          </p>
+          <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-white max-w-3xl">
+            People rarely fail care because they stopped caring. They fail at the handoffs.
+          </h2>
+          <div className="mt-5 grid gap-3 md:grid-cols-3">
+            <ProblemCard n="01" title="It is not a motivation problem">
+              People often do not fail care because they do not care. The intent to get better is
+              usually there — the connection to the next step is what breaks.
+            </ProblemCard>
+            <ProblemCard n="02" title="Care breaks at the handoffs">
+              Disengagement happens at booking, intake, the return visit, the referral, the
+              between-session homework, and post-discharge follow-up — the seams between steps.
+            </ProblemCard>
+            <ProblemCard n="03" title="Handoff Atlas maps the break">
+              Handoff Atlas maps where the pathway is breaking, why it is breaking, and what
+              clinician-reviewed next move may help — before the appointment is missed.
+            </ProblemCard>
+          </div>
+          <div className="mt-5 rounded-xl border border-sky-900/60 bg-sky-950/40 px-4 py-3 text-sm text-sky-100 leading-relaxed">
+            <span className="font-semibold text-white">
+              Disengagement is not a single event. It is a pathway failure.
+            </span>{" "}
+            Pre-care hesitation → counseling engagement → active clinical care → referral handoff →
+            post-clinical follow-up.
+          </div>
+        </div>
+      </section>
+
       {/* === DEMO CASE WALKTHROUGH === */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
         <div className="flex items-end justify-between flex-wrap gap-2 mb-4">
@@ -349,23 +385,23 @@ function Landing() {
                 Why this is different
               </p>
               <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
-                A care-continuity intelligence layer — not another mental-health app.
+                A care-handoff intelligence system — not another mental-health app.
               </h2>
               <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-                ContinuityIQ-DT sits in the missing layer between symptoms and care completion: the
-                cognitive-emotional and practical friction that decides whether the next step
-                actually happens.
+                Handoff Atlas focuses on the missing layer between needing help and actually staying
+                connected to help. It uses cognitive-emotional friction plus pathway-stage data to
+                explain why the next step may fail.
               </p>
             </div>
             <div className="grid sm:grid-cols-2 gap-3">
-              <DiffRow no>Not a mood tracker</DiffRow>
               <DiffRow no>Not a therapy chatbot</DiffRow>
+              <DiffRow no>Not a mood tracker</DiffRow>
               <DiffRow no>Not a diagnostic screener</DiffRow>
-              <DiffRow no>Not emergency triage</DiffRow>
-              <DiffRow>Care-continuity intelligence platform</DiffRow>
-              <DiffRow>Focuses on when, why, and how people disengage</DiffRow>
-              <DiffRow>Cognitive-emotional friction as the missing layer</DiffRow>
-              <DiffRow>Mechanism-matched, clinician-reviewed action</DiffRow>
+              <DiffRow no>Not an EHR</DiffRow>
+              <DiffRow>A care-handoff intelligence system</DiffRow>
+              <DiffRow>The missing layer between needing help and staying connected</DiffRow>
+              <DiffRow>Cognitive-emotional friction + pathway-stage data</DiffRow>
+              <DiffRow>Explains why the next step may fail</DiffRow>
             </div>
           </div>
         </div>
@@ -435,6 +471,24 @@ function Landing() {
         </div>
       </section>
     </PageShell>
+  );
+}
+
+function ProblemCard({
+  n,
+  title,
+  children,
+}: {
+  n: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+      <div className="font-mono text-[10px] tracking-[0.18em] text-sky-400">§{n}</div>
+      <div className="mt-1 text-sm font-semibold text-white">{title}</div>
+      <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">{children}</p>
+    </div>
   );
 }
 

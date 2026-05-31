@@ -14,6 +14,7 @@ import {
   Workflow,
   CheckCircle2,
   CircleDashed,
+  Target,
 } from "lucide-react";
 import {
   BarChart,
@@ -34,11 +35,11 @@ export const Route = createFileRoute("/model")({
   component: ModelPage,
   head: () => ({
     meta: [
-      { title: "Computational Model — ContinuityIQ-DT" },
+      { title: "Computational Model — Handoff Atlas" },
       {
         name: "description",
         content:
-          "Transparent prototype algorithm and research roadmap for predicting disengagement risk across the care pathway.",
+          "Transparent prototype algorithm, study outcomes, and planned analyses for modeling handoff-failure risk across the mental-health care pathway.",
       },
     ],
   }),
@@ -106,10 +107,65 @@ function ModelPage() {
   return (
     <PageShell
       eyebrow="Computational model · prototype"
-      title="How ContinuityIQ-DT estimates disengagement risk"
+      title="How Handoff Atlas models handoff-failure risk"
       description="A transparent, mechanism-level prototype today; a research roadmap toward validated, fair, and explainable models tomorrow."
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 space-y-8">
+        {/* Study outcomes & planned analyses */}
+        <Card className="border-sky-200">
+          <CardHeader>
+            <CardTitle className="text-base flex items-center gap-2">
+              <Target className="h-4 w-4 text-sky-600" /> Study outcomes &amp; planned analyses
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4 text-sm text-slate-700">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-md border border-emerald-200 bg-emerald-50/50 p-3">
+                <div className="text-[10px] uppercase tracking-[0.16em] text-emerald-700 font-semibold">
+                  Primary outcome
+                </div>
+                <p className="mt-1 text-slate-800">
+                  <strong>Next-step completion (yes / no)</strong> — did the person complete the
+                  next scheduled handoff (booking, return visit, referral, follow-up)?
+                </p>
+              </div>
+              <div className="rounded-md border border-sky-200 bg-sky-50/50 p-3">
+                <div className="text-[10px] uppercase tracking-[0.16em] text-sky-700 font-semibold">
+                  Secondary outcome
+                </div>
+                <p className="mt-1 text-slate-800">
+                  <strong>Time-to-disengagement</strong> — time from last contact until the care
+                  pathway lapses, modeled as a survival outcome.
+                </p>
+              </div>
+            </div>
+            <div>
+              <div className="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-semibold">
+                Planned analyses
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {[
+                  "Logistic regression (next-step completion)",
+                  "Survival analysis (time-to-disengagement)",
+                  "Bayesian hierarchical modeling",
+                  "Calibration curve & Brier score",
+                  "Missing-data sensitivity analysis",
+                  "Subgroup / fairness validation",
+                  "SHAP explainability",
+                  "Adaptive intervention engine (future)",
+                ].map((p) => (
+                  <span
+                    key={p}
+                    className="text-[11px] rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700"
+                  >
+                    {p}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Pipeline */}
         <Card>
           <CardHeader>

@@ -1,6 +1,10 @@
-# ContinuityIQ-DT — Connect Flow IQ
+# Handoff Atlas
 
-**A clinician-supervised computational clinical-science prototype that models mental-health care-continuity risk across the full care pathway and surfaces mechanism-matched, clinician-reviewed follow-up suggestions.**
+> _Prior / internal name: **ContinuityIQ-DT / Connect Flow IQ** (technical repository name unchanged)._
+
+**_A data-driven map of where mental-health care breaks — and how to keep people connected._**
+
+**Handoff Atlas is a clinician-supervised research prototype that models mental-health _care-handoff failure_ across the full care pathway and surfaces mechanism-matched, clinician-reviewed next moves.**
 
 > ⚠️ **Not for clinical use.** This is a research and educational prototype only. It is **not** a diagnostic tool, **not** a treatment, **not** emergency support, and **not** a replacement for licensed clinical care. The scoring system is a prototype, **not** a validated psychometric instrument.
 >
@@ -13,10 +17,13 @@
 ## Contents
 
 - [Overview](#overview)
+- [The problem: mental-health handoff failure](#the-problem-mental-health-handoff-failure)
+- [Why this is different](#why-this-is-different)
 - [Not for clinical use](#not-for-clinical-use)
 - [Synthetic data only](#synthetic-data-only)
 - [Screenshots](#screenshots)
 - [Main features](#main-features)
+- [Real-world data strategy](#real-world-data-strategy)
 - [Clinical pathway stages](#clinical-pathway-stages)
 - [Computational model overview](#computational-model-overview)
 - [Research protocol overview](#research-protocol-overview)
@@ -36,13 +43,34 @@
 
 ## Overview
 
-ContinuityIQ-DT (repository: *Connect Flow IQ*) is a **Clinical Pathway Command Center** for predicting and preventing mental-health care disengagement. It models where care-continuity risk is forming across the full pathway — from pre-clinical interest through post-discharge follow-up — and gives a licensed clinician transparent, mechanism-level rationale plus a **clinician-reviewed** suggested next step that is never auto-executed.
+Handoff Atlas (prior/internal name: *ContinuityIQ-DT / Connect Flow IQ*) is a **care-handoff intelligence system** for predicting and preventing mental-health care disengagement. It models where care-continuity risk is forming across the full pathway — from pre-care hesitation through post-discharge follow-up — and gives a licensed clinician transparent, mechanism-level rationale plus a **clinician-reviewed** next move that is never auto-executed.
+
+> **Most systems record the missed appointment _after_ it happens. Handoff Atlas models the handoff _before_ it fails.**
 
 The current engine is **fully rule-based, deterministic, and clinician-auditable**. The repository also documents a phased research and biostatistics roadmap that would move the prototype toward validated, evaluated modeling under clinical supervision.
 
+## The problem: mental-health handoff failure
+
+People rarely fail care because they stopped caring. **They fail at the handoffs** — booking, intake, the return visit, the referral, the between-session homework, and post-discharge follow-up.
+
+> **Disengagement is not a single event. It is a pathway failure:**
+> Pre-care hesitation → counseling engagement → active clinical care → referral handoff → post-clinical follow-up.
+
+Handoff Atlas maps **where** the pathway is breaking, **why** it is breaking (the cognitive-emotional and practical friction behind a stalled step), and **what clinician-reviewed next move** may help — before the appointment is missed.
+
+## Why this is different
+
+- **Not** a therapy chatbot.
+- **Not** a mood tracker.
+- **Not** a diagnostic screener.
+- **Not** an EHR.
+- It **is** a care-handoff intelligence system.
+- It focuses on the **missing layer** between needing help and actually staying connected to help.
+- It uses **cognitive-emotional friction plus pathway-stage data** to explain why the next step may fail.
+
 ## Not for clinical use
 
-ContinuityIQ-DT does **not** diagnose, treat, triage emergencies, or make autonomous clinical decisions. Every suggested action is framed as **decision support for a licensed clinician**, who must review and approve any follow-up. The scoring system is a **prototype**, not a validated psychometric instrument, and must not be used to inform real patient care.
+Handoff Atlas does **not** diagnose, treat, triage emergencies, or make autonomous clinical decisions. Every suggested action is framed as **decision support for a licensed clinician**, who must review and approve any follow-up. The scoring system is a **prototype**, not a validated psychometric instrument, and must not be used to inform real patient care.
 
 ## Synthetic data only
 
@@ -72,9 +100,22 @@ All clients, check-ins, scores, mechanisms, and analytics are **synthetic/demo o
 - **Client Check-In** — a guided ~60–90 second CDFS self-report with an always-visible crisis pointer.
 - **Clinician Dashboard** — cohort triage grouped by pathway stage, with search and stage / risk / mechanism / trend filters.
 - **Risk Fingerprint** — a radial chart of the seven cognitive-emotional and practical friction mechanisms for a check-in.
-- **Research Analytics** — cohort-level mechanism distribution, pathway-stage risk map, and CSV export (synthetic data).
-- **Computational Model** — an in-app, transparent walkthrough of the deterministic scoring pipeline (`/model`).
+- **Handoff Failure Simulator** — an interactive, synthetic, rule-based module (`/simulator`) that estimates handoff-failure risk, the most likely failure point, a mechanism explanation, a clinician-reviewed next move, and a simulated calibration note.
+- **Handoff Intelligence** (analytics) — cohort-level handoff-failure risk by pathway stage, completion rates across handoffs (next-step, referral, post-discharge), top friction mechanisms, simulated model calibration, and CSV export (`/analytics`).
+- **Real-World Data Layer** — a documented, staged data strategy (`/data`) spanning the synthetic demo cohort and three future governed data sources.
+- **Computational Model** — an in-app, transparent walkthrough of the deterministic scoring pipeline, study outcomes, and planned analyses (`/model`).
 - **Research Protocol** — in-app documentation of the study aims, outcomes, and phased design (`/research`).
+
+## Real-world data strategy
+
+Handoff Atlas is designed to grow from a safe synthetic prototype into a responsibly governed, multi-source intelligence layer (documented in-app at `/data`). **No real patient data is currently used; the public demo runs on synthetic data only.**
+
+1. **Synthetic demo cohort** _(active in demo)_ — deterministic, in-memory synthetic clients, check-ins, follow-ups, and notes. No network calls, no real people.
+2. **Public access data** _(future)_ — integration with public mental-health facility / service-availability datasets to contextualize where referral handoffs are structurally hardest. Aggregate and public by design.
+3. **Clinic operations data** _(future)_ — de-identified no-show, referral-completion, and next-step-completion outcomes from partner clinics, enabling real model training and calibration.
+4. **Patient-reported friction data** _(future)_ — CDFS check-ins measuring clarity, avoidance, executive friction, practical barriers, fit, hope/expectancy, and relapse-warning friction.
+
+Any move from synthetic to real-world data would be gated behind **IRB / clinical supervision, a privacy review, authentication hardening, and an RLS / compliance review** appropriate to the jurisdiction.
 
 ## Clinical pathway stages
 
@@ -205,10 +246,12 @@ Available routes:
 | Route | Page |
 |---|---|
 | `/` | Overview / landing |
-| `/dashboard` | Clinician command center |
+| `/dashboard` | Clinician command center (Pathway Canvas) |
 | `/clients/$id` | Client record |
 | `/checkin` | CDFS check-in |
-| `/analytics` | Research analytics |
+| `/simulator` | Handoff Failure Simulator |
+| `/analytics` | Handoff Intelligence (analytics) |
+| `/data` | Real-World Data Layer |
 | `/model` | Computational model |
 | `/research` | Research protocol |
 | `/admin` | Admin & ethics settings |
@@ -262,7 +305,7 @@ npm run deploy         # = wrangler deploy
 
 ## Project status
 
-Build 0.4 · research demo · synthetic data only.
+Handoff Atlas · build 0.5 · research demo · synthetic data only.
 
 ## Ethics & safety disclaimer
 

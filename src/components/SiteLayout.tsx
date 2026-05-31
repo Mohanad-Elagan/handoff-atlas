@@ -35,7 +35,7 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="text-[11px] text-slate-500 font-mono">
-          ContinuityIQ-DT · build 0.4 · research demo
+          Handoff Atlas · build 0.5 · research demo
         </div>
       </div>
     </footer>
@@ -66,7 +66,7 @@ export function PageShell({
               <span className="inline-flex h-6 w-6 items-center justify-center rounded bg-slate-950 text-sky-300">
                 <Activity className="h-3.5 w-3.5" />
               </span>
-              <span className="text-sm">ContinuityIQ-DT</span>
+              <span className="text-sm">Handoff Atlas</span>
             </Link>
             <div className="ml-auto flex items-center gap-3 text-[11px] text-slate-500">
               <span className="hidden sm:inline-flex items-center gap-1.5 font-mono">

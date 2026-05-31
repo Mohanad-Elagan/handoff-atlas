@@ -9,6 +9,8 @@ import {
   Home,
   FlaskConical,
   ShieldCheck,
+  Gauge,
+  Database,
 } from "lucide-react";
 import {
   Sidebar,
@@ -28,10 +30,12 @@ const primary = [
   { title: "Overview", url: "/", icon: Home, exact: true },
   { title: "Check-In", url: "/checkin", icon: ClipboardList },
   { title: "Pathway Canvas", url: "/dashboard", icon: LayoutDashboard },
+  { title: "Handoff Simulator", url: "/simulator", icon: Gauge },
 ];
 
 const research = [
-  { title: "Analytics", url: "/analytics", icon: BarChart3 },
+  { title: "Handoff Intelligence", url: "/analytics", icon: BarChart3 },
+  { title: "Data Layer", url: "/data", icon: Database },
   { title: "Model", url: "/model", icon: Cpu },
   { title: "Protocol", url: "/research", icon: FlaskConical },
 ];
@@ -58,10 +62,10 @@ export function AppSidebar() {
           {!collapsed && (
             <div className="leading-tight">
               <div className="text-sm font-semibold text-slate-900 tracking-tight">
-                ContinuityIQ<span className="text-sky-600">·</span>DT
+                Handoff<span className="text-sky-600">·</span>Atlas
               </div>
               <div className="text-[9px] uppercase tracking-[0.18em] text-slate-500 font-medium">
-                Pathway intelligence
+                Care-handoff intelligence
               </div>
             </div>
           )}

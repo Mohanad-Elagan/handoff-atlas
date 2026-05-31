@@ -73,18 +73,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ContinuityIQ-DT — Disengagement risk prototype" },
+      { title: "Handoff Atlas — Mental-health care-handoff intelligence" },
       {
         name: "description",
         content:
-          "Clinician-supervised computational clinical-science prototype for predicting and preventing mental-health care disengagement.",
+          "A data-driven map of where mental-health care breaks — and how to keep people connected. Clinician-supervised research prototype; synthetic data only.",
       },
-      { name: "author", content: "ContinuityIQ-DT" },
-      { property: "og:title", content: "ContinuityIQ-DT" },
+      { name: "author", content: "Handoff Atlas" },
+      { property: "og:title", content: "Handoff Atlas" },
       {
         property: "og:description",
         content:
-          "Predicting and preventing mental-health care disengagement across the full clinical pathway.",
+          "A data-driven map of where mental-health care breaks across the handoff pathway — and how to keep people connected.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

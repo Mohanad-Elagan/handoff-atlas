@@ -20,6 +20,16 @@ import { Download, FlaskConical, Beaker, Microscope } from "lucide-react";
 
 export const Route = createFileRoute("/analytics")({
   component: Analytics,
+  head: () => ({
+    meta: [
+      { title: "Handoff Intelligence — Handoff Atlas" },
+      {
+        name: "description",
+        content:
+          "Cohort-level handoff-failure risk by pathway stage, completion rates across handoffs, top friction mechanisms, and simulated model calibration. Synthetic data only.",
+      },
+    ],
+  }),
 });
 
 const RISK_COLORS: Record<string, string> = {
@@ -97,9 +107,21 @@ function Analytics() {
     : 0;
 
   const clientToCat = new Map<string, string>();
+  const clientToStage = new Map<string, string>();
   latestArr.forEach((c) => {
-    if (c.client_id) clientToCat.set(c.client_id, c.risk_category);
+    if (c.client_id) {
+      clientToCat.set(c.client_id, c.risk_category);
+      clientToStage.set(c.client_id, c.stage);
+    }
   });
+
+  // Completion rate across the key handoffs, by the stage the client is in.
+  function completionForStage(stageKey: string) {
+    const rel = followups.filter((f) => clientToStage.get(f.client_id) === stageKey);
+    return rel.length ? Math.round((rel.filter((f) => f.completed).length / rel.length) * 100) : 0;
+  }
+  const referralCompletion = completionForStage("referral_transition");
+  const postDischargeCompletion = completionForStage("post_clinical");
   const compByRisk: Record<string, { done: number; total: number }> = {
     low: { done: 0, total: 0 },
     moderate: { done: 0, total: 0 },
@@ -142,16 +164,16 @@ function Analytics() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "continuityiq_analytics_export.csv";
+    a.download = "handoff_atlas_analytics_export.csv";
     a.click();
     URL.revokeObjectURL(url);
   }
 
   return (
     <PageShell
-      eyebrow="Research lab · synthetic cohort"
-      title="Aggregate disengagement signal"
-      description="Cohort-level mechanism distribution, pathway-stage risk map, and simulated model performance — for prototype research use only."
+      eyebrow="Handoff Intelligence · synthetic cohort"
+      title="Where the handoff is failing across the pathway"
+      description="Cohort-level handoff-failure risk by pathway stage, completion rates across handoffs, top friction mechanisms, and simulated model calibration — for prototype research use only."
       actions={
         <Button onClick={exportCSV} variant="outline" className="border-slate-300">
           <Download className="h-4 w-4" /> Export CSV
@@ -162,22 +184,40 @@ function Analytics() {
         {/* Top KPIs */}
         <div className="grid gap-2 grid-cols-2 md:grid-cols-4">
           <Kpi label="Synthetic participants" value={total} />
-          <Kpi label="Avg disengagement risk" value={avg} />
+          <Kpi label="Avg handoff-failure risk" value={avg} />
           <Kpi label="High-risk share" value={`${riskPct("high")}%`} tone="rose" />
           <Kpi label="Next-step completion" value={`${completion}%`} tone="emerald" />
         </div>
 
-        {/* Pathway-stage risk map */}
+        {/* Completion across the key handoffs */}
+        <div className="grid gap-2 grid-cols-1 md:grid-cols-3">
+          <Kpi label="Next-step completion rate" value={`${completion}%`} tone="emerald" />
+          <Kpi
+            label="Referral handoff completion"
+            value={`${referralCompletion}%`}
+            tone="emerald"
+          />
+          <Kpi
+            label="Post-discharge follow-up completion"
+            value={`${postDischargeCompletion}%`}
+            tone="emerald"
+          />
+        </div>
+
+        {/* Handoff-failure risk by stage */}
         <Panel
-          eyebrow="Pathway-stage risk map"
-          title="Where in the pathway is friction concentrating?"
+          eyebrow="Handoff-failure risk by pathway stage"
+          title="Where in the pathway is the handoff breaking?"
         >
           <PathwayMap data={pathwayData} showLegend />
         </Panel>
 
         {/* Two-column distributions */}
         <div className="grid gap-4 lg:grid-cols-2">
-          <Panel eyebrow="Mechanism distribution" title="Primary mechanism across the cohort">
+          <Panel
+            eyebrow="Top friction mechanisms"
+            title="Primary mechanism driving the handoff failure"
+          >
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={mechData} layout="vertical" margin={{ left: 8 }}>
@@ -197,7 +237,10 @@ function Analytics() {
             </div>
           </Panel>
 
-          <Panel eyebrow="Completion by risk" title="Next-step completion by latest risk category">
+          <Panel
+            eyebrow="Completion by risk"
+            title="Next-step completion by latest handoff-failure risk"
+          >
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={completionByRisk}>
@@ -242,9 +285,9 @@ function Analytics() {
           </div>
         </Panel>
 
-        {/* Simulated model performance */}
+        {/* Simulated model calibration */}
         <Panel
-          eyebrow="Simulated model performance"
+          eyebrow="Simulated model calibration"
           title="Demo metrics — not the result of a fitted model"
           tag="simulated"
         >
@@ -255,9 +298,13 @@ function Analytics() {
             <Lab label="Calibration" value="In tolerance" />
           </div>
           <p className="mt-3 text-[11px] text-slate-500 leading-relaxed">
-            These values are illustrative for the prototype only. The roadmap includes psychometric
-            validation, logistic-regression and survival-analysis baselines, Bayesian hierarchical
-            modelling, SHAP explanations, and fairness-aware subgroup evaluation.
+            These values are illustrative for the prototype only. A real release would report a
+            calibration curve and Brier score, plus a{" "}
+            <span className="font-medium text-slate-600">time-to-disengagement</span> survival
+            analysis. Psychometric validation, logistic-regression and survival baselines, Bayesian
+            hierarchical modelling, SHAP explanations, and{" "}
+            <span className="font-medium text-slate-600">fairness / subgroup validation</span> are
+            tracked as future work.
           </p>
         </Panel>
 

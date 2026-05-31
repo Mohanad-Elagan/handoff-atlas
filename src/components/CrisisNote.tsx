@@ -19,8 +19,8 @@ export function CrisisNote({ compact = false }: { compact?: boolean }) {
       <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
       <p>
         If you are in immediate danger or crisis, contact emergency services or a local crisis
-        hotline. ContinuityIQ-DT is a research prototype — not emergency support and not a
-        replacement for licensed clinical care.
+        hotline. Handoff Atlas is a research prototype — not emergency support and not a replacement
+        for licensed clinical care.
       </p>
     </div>
   );

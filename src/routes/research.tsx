@@ -20,11 +20,11 @@ export const Route = createFileRoute("/research")({
   component: ResearchProtocol,
   head: () => ({
     meta: [
-      { title: "Research Protocol — ContinuityIQ-DT" },
+      { title: "Research Protocol — Handoff Atlas" },
       {
         name: "description",
         content:
-          "Research protocol for ContinuityIQ-DT: aims, hypotheses, measures, study design, planned analyses, and ethics for a clinician-supervised computational clinical-science prototype.",
+          "Research protocol for Handoff Atlas: aims, hypotheses, measures, study design, planned analyses, and ethics for a clinician-supervised care-handoff intelligence prototype.",
       },
     ],
   }),
@@ -238,7 +238,7 @@ function ResearchProtocol() {
           </CardHeader>
           <CardContent className="text-sm text-amber-950 leading-relaxed space-y-2">
             <p>
-              ContinuityIQ-DT is a <strong>research prototype only</strong>. It does not diagnose,
+              Handoff Atlas is a <strong>research prototype only</strong>. It does not diagnose,
               treat, or triage emergencies and is not a replacement for licensed clinical care. All
               data shown in this prototype is synthetic.
             </p>
