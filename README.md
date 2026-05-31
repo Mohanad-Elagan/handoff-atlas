@@ -1,34 +1,63 @@
-# ContinuityIQ-DT
+# ContinuityIQ-DT — Connect Flow IQ
 
-**Clinical Pathway Command Center for predicting and preventing mental-health care disengagement.**
+**A clinician-supervised computational clinical-science prototype that models mental-health care-continuity risk across the full care pathway and surfaces mechanism-matched, clinician-reviewed follow-up suggestions.**
 
-ContinuityIQ-DT (repository: *Connect Flow IQ*) is a clinician-supervised computational clinical-science prototype that models care-continuity risk across the full mental-health pathway and surfaces mechanism-matched, clinician-reviewed follow-up suggestions.
-
-> ⚠️ **Prototype for research and educational use only. Not a diagnostic tool, not emergency support, and not a replacement for licensed clinical care. All data shown is synthetic.**
+> ⚠️ **Not for clinical use.** This is a research and educational prototype only. It is **not** a diagnostic tool, **not** a treatment, **not** emergency support, and **not** a replacement for licensed clinical care. The scoring system is a prototype, **not** a validated psychometric instrument.
 >
-> If you are in immediate danger or crisis, contact emergency services or a local crisis hotline.
+> If you or someone else is in immediate danger or crisis, contact your local emergency services or a crisis hotline.
+
+> 🧪 **Synthetic data only.** Every client, check-in, score, mechanism, and analytic in this project is **synthetic**. No real protected health information (PHI) exists in the repository or the connected database. Display IDs are non-personal, and any "model performance" figures shown in the app are **simulated illustrations**, not the output of a fitted or validated model.
 
 ---
 
-## Synthetic data only
+## Contents
 
-All clients, check-ins, scores, mechanisms, and analytics in this project are **synthetic**. No real protected health information (PHI) is present in the repository or the connected database. Display IDs are non-personal. Any "model performance" figures shown in the app are **simulated illustrations**, not the output of a fitted or validated model.
+- [Overview](#overview)
+- [Not for clinical use](#not-for-clinical-use)
+- [Synthetic data only](#synthetic-data-only)
+- [Screenshots](#screenshots)
+- [Main features](#main-features)
+- [Clinical pathway stages](#clinical-pathway-stages)
+- [Computational model overview](#computational-model-overview)
+- [Research protocol overview](#research-protocol-overview)
+- [Computational & statistical roadmap](#computational--statistical-roadmap)
+- [Tech stack](#tech-stack)
+- [Setup](#setup)
+- [Local development](#local-development)
+- [Build](#build)
+- [Deployment notes](#deployment-notes)
+- [Future work](#future-work)
+- [Project status](#project-status)
+- [Ethics & safety disclaimer](#ethics--safety-disclaimer)
+- [License](#license)
+
+---
+
+## Overview
+
+ContinuityIQ-DT (repository: *Connect Flow IQ*) is a **Clinical Pathway Command Center** for predicting and preventing mental-health care disengagement. It models where care-continuity risk is forming across the full pathway — from pre-clinical interest through post-discharge follow-up — and gives a licensed clinician transparent, mechanism-level rationale plus a **clinician-reviewed** suggested next step that is never auto-executed.
+
+The current engine is **fully rule-based, deterministic, and clinician-auditable**. The repository also documents a phased research and biostatistics roadmap that would move the prototype toward validated, evaluated modeling under clinical supervision.
 
 ## Not for clinical use
 
-ContinuityIQ-DT does **not** diagnose, treat, triage emergencies, or make autonomous clinical decisions. Every suggested action is framed as **decision support for a licensed clinician**, who must review and approve any follow-up. The scoring system is a **prototype**, not a validated psychometric instrument.
+ContinuityIQ-DT does **not** diagnose, treat, triage emergencies, or make autonomous clinical decisions. Every suggested action is framed as **decision support for a licensed clinician**, who must review and approve any follow-up. The scoring system is a **prototype**, not a validated psychometric instrument, and must not be used to inform real patient care.
+
+## Synthetic data only
+
+All clients, check-ins, scores, mechanisms, and analytics are **synthetic/demo only**. No real PHI is present in the repository or the connected database. Display IDs are non-personal. Any "model performance" figures shown in the app are **simulated illustrations**, not the output of a fitted or validated model.
 
 ---
 
 ## Screenshots
 
-> _Placeholder — add screenshots / GIFs here before publishing._
+> _Placeholder — add screenshots / GIFs here before publishing. Drop images into `docs/screenshots/` and the paths below will render._
 
 | View | Screenshot |
 |---|---|
 | Overview (landing) | `docs/screenshots/overview.png` |
 | Clinician dashboard | `docs/screenshots/dashboard.png` |
-| Client record | `docs/screenshots/client.png` |
+| Client record + Case Inspector | `docs/screenshots/client.png` |
 | CDFS check-in | `docs/screenshots/checkin.png` |
 | Research analytics | `docs/screenshots/analytics.png` |
 | Computational model | `docs/screenshots/model.png` |
@@ -37,13 +66,14 @@ ContinuityIQ-DT does **not** diagnose, treat, triage emergencies, or make autono
 
 ## Main features
 
-- **Care Pathway Intelligence Canvas** — a signature visual mapping where care-continuity risk is forming across the pathway.
-- **Risk Fingerprint** — a radial chart of seven cognitive-emotional/practical friction mechanisms per check-in.
-- **Clinician dashboard** — cohort triage grouped by pathway stage, with search, stage/risk/mechanism/trend filters, and a Case Inspector drawer.
-- **CDFS check-in** — a guided ~60–90 second self-report with an always-visible crisis pointer.
-- **Mechanism-matched briefing** — transparent rationale plus a clinician-reviewed suggested next step (never auto-executed).
-- **Research analytics** — cohort-level mechanism distribution, pathway-stage risk map, and CSV export (synthetic data).
-- **Model & protocol pages** — transparent documentation of the scoring pipeline and the research plan.
+- **Pathway Canvas** — the signature visual mapping of the care continuum, showing where care-continuity risk is forming across all five pathway stages.
+- **Case Inspector** — a drawer that opens a single client's risk picture, mechanism breakdown, and clinician-reviewed suggested next step.
+- **Client Check-In** — a guided ~60–90 second CDFS self-report with an always-visible crisis pointer.
+- **Clinician Dashboard** — cohort triage grouped by pathway stage, with search and stage / risk / mechanism / trend filters.
+- **Risk Fingerprint** — a radial chart of the seven cognitive-emotional and practical friction mechanisms for a check-in.
+- **Research Analytics** — cohort-level mechanism distribution, pathway-stage risk map, and CSV export (synthetic data).
+- **Computational Model** — an in-app, transparent walkthrough of the deterministic scoring pipeline (`/model`).
+- **Research Protocol** — in-app documentation of the study aims, outcomes, and phased design (`/research`).
 
 ## Clinical pathway stages
 
@@ -76,19 +106,19 @@ Documented in-app at `/research`:
 - **Secondary outcomes:** within-person risk change, mechanism change, follow-up completion, and time-to-disengagement.
 - **Phased design:** (1) synthetic prototype → (2) nonclinical pilot → (3) IRB-supervised clinical pilot, with informed consent, data-protection safeguards, and a clinician-in-the-loop requirement.
 
-## Biostatistics / statistical roadmap
+## Computational & statistical roadmap
 
 Planned quantitative modules (illustrated as "planned/future" in-app; **not yet implemented**):
 
-- Psychometric validation of the CDFS (reliability, factor structure, measurement invariance).
-- Logistic-regression baseline for next-step completion.
-- Survival / time-to-disengagement analysis (Cox / discrete-time).
-- Calibration evaluation (calibration curves, Brier score, ECE).
-- Missing-data handling (multiple imputation, IPW).
-- Bayesian hierarchical modeling (partial pooling across clinics/clinicians/stages).
-- SHAP-based explainability for mechanism inference.
-- Fairness / subgroup performance validation across demographics.
-- Adaptive intervention engine (contextual bandit) under clinician supervision.
+1. **Psychometric validation** of the CDFS (reliability, factor structure, measurement invariance).
+2. **Logistic regression** baseline for next-step completion.
+3. **Survival analysis** for time-to-disengagement (Cox / discrete-time).
+4. **Calibration and Brier score** evaluation (calibration curves, Brier score, expected calibration error).
+5. **Missing-data handling** (multiple imputation, inverse-probability weighting).
+6. **Fairness / subgroup checks** of performance across demographic subgroups.
+7. **Bayesian hierarchical modeling** (partial pooling across clinics / clinicians / stages).
+8. **SHAP explainability** for mechanism inference and per-prediction attribution.
+9. **Adaptive intervention engine** (contextual bandit) under clinician supervision.
 
 ## Tech stack
 
@@ -106,7 +136,14 @@ Planned quantitative modules (illustrated as "planned/future" in-app; **not yet 
 - **Node.js 20+** (or **Bun**)
 - A **Supabase** project (URL + publishable/anon key)
 
-### Environment variables
+### 1. Install dependencies
+
+```bash
+npm install
+# or: bun install
+```
+
+### 2. Configure environment variables
 
 Copy the tracked template to a local `.env` and fill in your own Supabase project values. The `.env` file is **gitignored — never commit it**; only `.env.example` is tracked.
 
@@ -130,15 +167,16 @@ VITE_SUPABASE_PROJECT_ID=
 
 > A server-only `SUPABASE_SERVICE_ROLE_KEY` is referenced by `src/integrations/supabase/client.server.ts` for admin/service-role operations. It is **not** required for normal local development; if you use it, set it only in your environment/secret store and never expose it to the client or commit it.
 
-### Database
+### 3. Apply the database schema
 
 The schema lives in `supabase/migrations/`. Apply it to your Supabase project (e.g. via the Supabase CLI or SQL editor). Tables: `clients`, `checkins`, `clinician_notes`, `followups` (all synthetic; demo RLS policies included).
 
-### Install
+### 4. Run it
 
 ```bash
-npm install
-# or: bun install
+npm run dev      # start the dev server at http://localhost:8080/
+npm run build    # production build (client + SSR/server bundles)
+npm run lint     # eslint
 ```
 
 ## Local development
@@ -191,13 +229,19 @@ Outputs a client bundle (`dist/client`) and an SSR/server bundle (`dist/server`)
 - Authentication hardening (SSO, audit log, session policy) — auth middleware scaffolding exists but is not yet wired in.
 - Adopt TanStack Router loaders / React Query for data fetching and route-level error states.
 - Seed migration so a fresh clone reproduces the synthetic cohort.
-- The full biostatistics roadmap above (validation, regression/survival baselines, calibration, fairness, Bayesian modeling, explainability).
+- The full computational & statistical roadmap above (validation, regression/survival baselines, calibration, fairness, Bayesian modeling, explainability, adaptive intervention).
 - IRB-supervised pilot deployment and privacy/HIPAA/GDPR compliance review.
 
 ## Project status
 
 Build 0.4 · research demo · synthetic data only.
 
-## License & disclaimer
+## Ethics & safety disclaimer
+
+This project is an **ethics-first research prototype**. It is designed around a **clinician-in-the-loop** requirement: no suggestion is ever auto-executed, and every recommendation is explicitly framed as decision support for a licensed clinician. The application does **not** provide diagnosis, treatment, emergency triage, or therapy-chatbot behavior, and it is **not** a medical device.
+
+All data is **synthetic**. Before any non-synthetic or pilot use, the project would require IRB supervision, informed consent, data-protection safeguards (HIPAA/GDPR as applicable), tightened Row Level Security, and formal psychometric and statistical validation. Until then, it must be treated strictly as a research and portfolio demonstration.
+
+## License
 
 Research/portfolio prototype. Provided as-is for educational and research purposes. **Not a medical device. Not for clinical, diagnostic, or emergency use.** All data is synthetic.
