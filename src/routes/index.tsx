@@ -137,28 +137,28 @@ function Landing() {
 
         <TopNav />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 pt-8 pb-10">
-          <div className="grid items-start gap-8 lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 pt-6 pb-8">
+          <div className="grid items-start gap-6 lg:grid-cols-[0.92fr_1.08fr]">
             {/* LEFT — problem statement + pathway mini-map */}
-            <div className="pt-2">
+            <div className="pt-1">
               <p className="text-[11px] uppercase tracking-[0.2em] text-sky-300/90 font-semibold">
                 Disengagement is not a single event. It is a pathway failure.
               </p>
-              <h1 className="mt-3 text-[30px] sm:text-[40px] lg:text-[46px] font-semibold tracking-tight text-white leading-[1.06] text-balance">
+              <h1 className="mt-2.5 text-[30px] sm:text-[38px] lg:text-[44px] font-semibold tracking-tight text-white leading-[1.06] text-balance">
                 Find the{" "}
                 <span className="bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">
                   break
                 </span>{" "}
                 before the handoff fails.
               </h1>
-              <p className="mt-4 max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed">
-                Handoff Atlas maps where mental-health care continuity breaks — from first
-                appointment to referral to post-discharge follow-up — using synthetic
-                cognitive-emotional friction data.
+              <p className="mt-3 max-w-xl text-sm text-slate-300 leading-relaxed">
+                Choose a care stage and friction pattern. Handoff Atlas estimates synthetic
+                handoff-failure risk, explains why the next step may break, and surfaces a
+                clinician-reviewed next move.
               </p>
 
               {/* Pathway mini-map */}
-              <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+              <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
                 <div className="flex items-center justify-between gap-2 mb-2.5">
                   <span className="text-[10px] uppercase tracking-[0.16em] text-slate-400 font-semibold">
                     Care pathway · where it breaks
@@ -184,17 +184,27 @@ function Landing() {
 
               {/* Status badges */}
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                <StatusBadge tone="amber" label="Synthetic demo mode" />
-                <StatusBadge tone="emerald" label="Pathway model online" />
-                <StatusBadge tone="slate" label="No real client data" />
+                <StatusBadge tone="sky" label="Public research preview" />
+                <StatusBadge tone="emerald" label="Synthetic data only" />
+                <StatusBadge tone="slate" label="No login · no real client data" />
+              </div>
+              <div className="mt-2 flex items-start gap-1.5 rounded-md border border-amber-400/30 bg-amber-400/10 px-2.5 py-1.5 text-[11px] text-amber-100 leading-relaxed">
+                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-amber-400 shrink-0" />
+                <span>
+                  <span className="font-semibold">
+                    Accuracy status: not clinically validated yet.
+                  </span>{" "}
+                  Designed for future validation against real next-step completion outcomes.
+                </span>
               </div>
             </div>
 
             {/* RIGHT — compact simulator with output visible */}
-            <div className="lg:pt-2">
+            <div className="lg:pt-1">
               <HandoffTester />
               <p className="mt-3 text-[11px] text-slate-400 leading-relaxed">
-                Public demo uses synthetic data only. This is not a diagnostic tool, treatment tool,
+                Public research preview — synthetic data only. Your simulator inputs are not stored.
+                Do not enter personal health information. Not a diagnostic tool, treatment tool,
                 emergency service, or replacement for licensed clinical care.
               </p>
             </div>
@@ -275,8 +285,37 @@ function Landing() {
         </div>
       </section>
 
+      {/* === WHY THIS IS DIFFERENT === */}
+      <section className="bg-gradient-to-b from-white to-slate-50 border-y border-slate-200">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
+          <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8 items-start">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
+                Why this is different
+              </p>
+              <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
+                A care-handoff intelligence surface — not another mental-health app.
+              </h2>
+              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                Handoff Atlas focuses on the missing layer between needing help and staying
+                connected to help. It uses cognitive-emotional friction plus pathway-stage data to
+                explain why the next step may break.
+              </p>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-3">
+              <DiffRow>Maps the handoff between care steps</DiffRow>
+              <DiffRow>Explains why the next step may break</DiffRow>
+              <DiffRow>Cognitive-emotional friction + pathway stage</DiffRow>
+              <DiffRow>Routes a clinician-reviewed next move</DiffRow>
+              <DiffRow no>Not a therapy chatbot or mood tracker</DiffRow>
+              <DiffRow no>Not an EHR or diagnostic screener</DiffRow>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* === WHO THIS IS FOR / WHAT THIS IS NOT === */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10 border-t border-slate-200">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
         <div className="grid gap-8 lg:grid-cols-2">
           <div>
             <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
@@ -313,13 +352,79 @@ function Landing() {
               Clear boundaries, by design
             </h2>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              <DiffRow>Not a therapy chatbot</DiffRow>
-              <DiffRow>Not a mood tracker</DiffRow>
-              <DiffRow>Not an emergency triage tool</DiffRow>
-              <DiffRow>Not a diagnostic screener</DiffRow>
-              <DiffRow>Not an EHR</DiffRow>
-              <DiffRow>Not for real patient data in the public demo</DiffRow>
+              <DiffRow no>Not a therapy chatbot</DiffRow>
+              <DiffRow no>Not a mood tracker</DiffRow>
+              <DiffRow no>Not an emergency triage tool</DiffRow>
+              <DiffRow no>Not a diagnostic screener</DiffRow>
+              <DiffRow no>Not an EHR</DiffRow>
+              <DiffRow no>Not for real patient data</DiffRow>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* === HOW ACCURACY WILL BE VALIDATED === */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10 border-t border-slate-200">
+        <div className="flex flex-wrap items-center gap-3 mb-4">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
+              How accuracy will be validated
+            </p>
+            <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
+              Honest about what this is — and is not — yet
+            </h2>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-[11px] font-medium text-amber-800">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+            Accuracy status: not clinically validated yet
+          </span>
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-3">
+          <div className="rounded-xl border border-slate-200 bg-white p-4">
+            <div className="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-semibold">
+              Current status
+            </div>
+            <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">
+              Today Handoff Atlas is a transparent, rule-based research preview. The risk number is
+              an <span className="font-medium">estimate</span>, not a clinically validated
+              prediction. Real accuracy requires future validation against observed outcomes.
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-4">
+            <div className="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-semibold">
+              Outcomes to validate against
+            </div>
+            <ul className="mt-1.5 space-y-1.5 text-sm text-slate-700">
+              <li className="flex gap-2">
+                <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
+                <span>
+                  <span className="font-medium">Primary:</span> next-step completion (yes / no)
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
+                <span>
+                  <span className="font-medium">Secondary:</span> time-to-disengagement
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-4">
+            <div className="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-semibold">
+              Planned validation
+            </div>
+            <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+              Logistic-regression baseline, survival analysis, calibration curve, Brier score,
+              cross-validation, missing-data sensitivity analysis, subgroup/fairness validation,
+              Bayesian hierarchical modeling, and SHAP explainability.
+            </p>
+            <Link
+              to="/model"
+              className="mt-2 inline-flex items-center gap-1 text-xs text-sky-700 hover:text-sky-900"
+            >
+              See the computational model <ArrowRight className="h-3 w-3" />
+            </Link>
           </div>
         </div>
       </section>
@@ -347,21 +452,34 @@ function Landing() {
         </div>
       </section>
 
-      {/* === Safety === */}
+      {/* === SAFETY & LIMITS === */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-10">
-        <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4 sm:p-5 flex gap-3">
-          <AlertTriangle className="h-5 w-5 text-amber-700 shrink-0 mt-0.5" />
-          <div className="text-sm text-amber-950 space-y-1.5 leading-relaxed">
-            <p className="font-medium text-amber-900">Ethical prototype boundary</p>
-            <p>
-              Prototype for research and educational use only. Not a diagnostic tool, not emergency
-              support, and not a replacement for licensed clinical care. All data shown is
-              synthetic.
-            </p>
-            <p>
-              If you are in immediate danger or crisis, contact emergency services or a local crisis
-              hotline.
-            </p>
+        <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4 sm:p-5">
+          <div className="flex items-center gap-2 mb-2.5">
+            <AlertTriangle className="h-5 w-5 text-amber-700 shrink-0" />
+            <p className="font-semibold text-amber-900">Safety &amp; limits</p>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2 text-sm text-amber-950">
+            <SafetyLimit>Not for emergencies</SafetyLimit>
+            <SafetyLimit>Not for diagnosis</SafetyLimit>
+            <SafetyLimit>Not for treatment decisions</SafetyLimit>
+            <SafetyLimit>Not for real patient data</SafetyLimit>
+            <SafetyLimit>Not a replacement for a clinician</SafetyLimit>
+            <SafetyLimit>Synthetic data only · inputs are not stored</SafetyLimit>
+          </div>
+          <div className="mt-3 rounded-lg border border-amber-300 bg-amber-100/60 px-3 py-2.5 text-sm text-amber-950 leading-relaxed">
+            If you are in immediate danger or crisis, contact emergency services or a local crisis
+            hotline. In the U.S., you can call or text <span className="font-semibold">988</span> or
+            chat at{" "}
+            <a
+              href="https://988lifeline.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-2"
+            >
+              988lifeline.org
+            </a>{" "}
+            for mental-health crisis support.
           </div>
         </div>
       </section>
@@ -572,10 +690,28 @@ function DemoCaseCard({ c }: { c: DemoCase }) {
   );
 }
 
-function DiffRow({ children }: { children: React.ReactNode }) {
+function SafetyLimit({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-start gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-500">
-      <XCircle className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
+    <div className="flex items-start gap-2">
+      <XCircle className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
+      <span className="leading-snug">{children}</span>
+    </div>
+  );
+}
+
+function DiffRow({ children, no }: { children: React.ReactNode; no?: boolean }) {
+  return (
+    <div
+      className={
+        "flex items-start gap-2 rounded-lg border bg-white px-3 py-2 text-sm " +
+        (no ? "border-slate-200 text-slate-500" : "border-sky-200 text-slate-900")
+      }
+    >
+      {no ? (
+        <XCircle className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
+      ) : (
+        <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
+      )}
       <span className="leading-snug">{children}</span>
     </div>
   );

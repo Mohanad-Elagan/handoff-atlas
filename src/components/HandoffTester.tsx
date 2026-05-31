@@ -211,14 +211,30 @@ export function HandoffTester() {
           </DarkField>
 
           <DarkField label="Main friction">
-            <DarkSelect
-              value={primary}
-              onChange={(v) => {
-                setPrimary(v as MechanismKey);
-                clearPreset();
-              }}
-              options={FRICTION_OPTIONS}
-            />
+            <div className="flex flex-wrap gap-1.5">
+              {FRICTION_OPTIONS.map((o) => {
+                const active = o.value === primary;
+                return (
+                  <button
+                    key={o.value}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      setPrimary(o.value);
+                      clearPreset();
+                    }}
+                    className={
+                      "rounded-full px-2.5 py-1 text-[11px] font-medium border transition-colors " +
+                      (active
+                        ? "bg-sky-500 border-sky-400 text-white"
+                        : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10")
+                    }
+                  >
+                    {o.label}
+                  </button>
+                );
+              })}
+            </div>
           </DarkField>
 
           <div className="grid grid-cols-2 gap-2">
@@ -280,7 +296,7 @@ export function HandoffTester() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="text-[10px] uppercase tracking-[0.16em] text-slate-400 font-semibold">
-                Handoff-failure risk
+                Handoff-failure risk · estimate
               </div>
               <div
                 className={"text-4xl font-semibold tabular-nums leading-none mt-1 " + scoreColor}
@@ -342,17 +358,26 @@ export function HandoffTester() {
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[11px] text-slate-400 leading-relaxed">
-          Synthetic rule-based estimate. Not a diagnosis. Simulated confidence:{" "}
-          <span className="text-slate-200 font-medium">{result.confidence}</span> (uncalibrated).
+      <div className="mt-3 space-y-1.5">
+        <p className="text-[11px] text-slate-300 leading-relaxed">
+          Handoff Atlas provides a synthetic, rule-based{" "}
+          <span className="font-medium text-slate-100">estimate</span> for education and research
+          exploration. It is not a diagnosis, treatment recommendation, emergency service, or
+          substitute for licensed clinical care.
         </p>
-        <Link
-          to="/simulator"
-          className="text-xs text-sky-300 hover:text-sky-200 inline-flex items-center gap-1"
-        >
-          Full simulator <ArrowRight className="h-3 w-3" />
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[11px] text-slate-400 leading-relaxed">
+            Your inputs are not stored. Do not enter personal health information. Simulated
+            confidence: <span className="text-slate-200 font-medium">{result.confidence}</span>{" "}
+            (uncalibrated).
+          </p>
+          <Link
+            to="/simulator"
+            className="text-xs text-sky-300 hover:text-sky-200 inline-flex items-center gap-1"
+          >
+            Full simulator <ArrowRight className="h-3 w-3" />
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -21,6 +21,9 @@
 - [Why this is different](#why-this-is-different)
 - [Not for clinical use](#not-for-clinical-use)
 - [Synthetic data only](#synthetic-data-only)
+- [Public research preview & privacy](#public-research-preview--privacy)
+- [How accuracy will be validated](#how-accuracy-will-be-validated)
+- [Safety & limits](#safety--limits)
 - [Screenshots](#screenshots)
 - [Main features](#main-features)
 - [Real-world data strategy](#real-world-data-strategy)
@@ -47,9 +50,9 @@ Handoff Atlas (prior/internal name: _ContinuityIQ-DT / Connect Flow IQ_) is a **
 
 > **Most systems record the missed appointment _after_ it happens. Handoff Atlas models the handoff _before_ it fails.**
 
-It is shared publicly as a **synthetic demo**: anyone can open the site, understand it in seconds, interact with the **"Test a handoff"** simulator, try example presets, and share the link — no credentials, no Supabase, and no real data required.
+It is published as a **public research preview** — a browser-only synthetic simulator. Anyone can open the site, understand it in seconds, interact with the **"Test a handoff"** simulator, try example scenarios, and share the link. There is **no login, no account, no Supabase, and no real data** — and **your simulator inputs are not stored**.
 
-The current engine is **fully rule-based, deterministic, and clinician-auditable**. The repository also documents a phased research and biostatistics roadmap that would move the prototype toward validated, evaluated modeling under clinical supervision.
+The current engine is **fully rule-based, deterministic, and clinician-auditable**. The risk number is an **estimate**, **not a clinically validated prediction** — see [How accuracy will be validated](#how-accuracy-will-be-validated). The repository also documents a phased research and biostatistics roadmap that would move the prototype toward validated, evaluated modeling under clinical supervision.
 
 ## The problem: mental-health handoff failure
 
@@ -76,7 +79,36 @@ Handoff Atlas does **not** diagnose, treat, triage emergencies, or make autonomo
 
 ## Synthetic data only
 
-All clients, check-ins, scores, mechanisms, and analytics are **synthetic/demo only**. No real PHI is present in the repository or the connected database. Display IDs are non-personal. Any "model performance" figures shown in the app are **simulated illustrations**, not the output of a fitted or validated model.
+All clients, check-ins, scores, mechanisms, and analytics are **synthetic only**. No real PHI is present in the repository or the connected database. Display IDs are non-personal. Any "model performance" figures shown in the app are **simulated illustrations**, not the output of a fitted or validated model.
+
+## Public research preview & privacy
+
+Handoff Atlas is published as a **no-account, no-storage public research preview**:
+
+- Works **without login** and **without Supabase credentials**.
+- Does **not** write your simulator inputs to a database — inputs stay **local/in-memory** for the session only.
+- Does **not** store personal health data, and never asks for name, email, diagnosis, symptoms, therapy notes, or crisis details.
+- Visible in-app: _"Your simulator inputs are not stored. Do not enter personal health information."_
+
+## How accuracy will be validated
+
+> **Accuracy status: not clinically validated yet.** Designed for future validation against real next-step completion outcomes.
+
+The public preview is a transparent, rule-based **estimate** — not a clinically validated prediction. Establishing real accuracy requires future evaluation against observed outcomes:
+
+- **Primary outcome:** next-step completion (yes / no).
+- **Secondary outcome:** time-to-disengagement.
+- **Planned validation:** logistic-regression baseline, survival analysis, calibration curve, Brier score, cross-validation, missing-data sensitivity analysis, subgroup/fairness validation, Bayesian hierarchical modeling, and SHAP explainability.
+- **Current status:** rule-based research preview, not clinically validated.
+
+## Safety & limits
+
+- **Not** for emergencies.
+- **Not** for diagnosis.
+- **Not** for treatment decisions.
+- **Not** for real patient data.
+- **Not** a replacement for a clinician.
+- If you are in immediate danger, contact emergency services. In the U.S., call or text **988**, or chat at [988lifeline.org](https://988lifeline.org), for mental-health crisis support.
 
 ---
 
@@ -178,7 +210,7 @@ Planned quantitative modules (illustrated as "planned/future" in-app; **not yet 
 The app is **public-demo-safe**: if Supabase environment variables are missing — **or are left as empty/placeholder values** (e.g. copied straight from `.env.example`) — it automatically runs in **Synthetic Demo Mode** instead of crashing or attempting any network calls.
 
 - When credentials are missing or look like placeholders, a built-in **in-memory synthetic cohort** (deterministically generated and scored with the same rule-based engine) is served through a drop-in stand-in for the Supabase client. No real database is contacted.
-- A **"Synthetic Demo Mode" banner** and a header indicator are shown on every page so it is always clear that the data is synthetic.
+- A **"Public research preview" banner** and a header indicator are shown on every page so it is always clear that the data is synthetic and that inputs are not stored.
 - In-session interactions (adding a clinician note, marking a follow-up complete, submitting a check-in) work against the in-memory store, so the demo is fully clickable. Changes reset on reload.
 - This means you can deploy the app as a **public portfolio demo with no secrets configured at all**.
 
@@ -307,7 +339,7 @@ npm run deploy         # = wrangler deploy
 
 ## Project status
 
-Handoff Atlas · build 0.5 · research demo · synthetic data only.
+Handoff Atlas · build 0.5 · public research preview · synthetic data only · not clinically validated yet.
 
 ## Ethics & safety disclaimer
 

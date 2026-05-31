@@ -14,9 +14,10 @@ export function DemoModeBanner() {
       <div className="mx-auto max-w-7xl flex items-center gap-2 text-xs">
         <FlaskConical className="h-3.5 w-3.5 shrink-0" aria-hidden />
         <p className="leading-relaxed">
-          <span className="font-semibold uppercase tracking-wide">Synthetic Demo Mode</span> —
-          running on built-in synthetic data only. No Supabase connection, no real data, and no
-          network calls. Edits (notes, follow-ups) are kept in memory for this session.
+          <span className="font-semibold uppercase tracking-wide">Public research preview</span> —
+          running on built-in synthetic data only. No login, no Supabase connection, no real data,
+          and no network calls. Your inputs are kept in memory for this session and are not stored.
+          Do not enter personal health information.
         </p>
       </div>
     </div>
@@ -35,7 +36,7 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="text-[11px] text-slate-500 font-mono">
-          Handoff Atlas · build 0.5 · research demo
+          Handoff Atlas · build 0.5 · public research preview
         </div>
       </div>
     </footer>
@@ -84,7 +85,7 @@ export function PageShell({
                     }
                   />
                 </span>
-                {isDemoMode ? "demo mode" : "pathway online"}
+                {isDemoMode ? "research preview" : "pathway online"}
               </span>
               <span className="hidden sm:inline text-slate-300">·</span>
               <span className="hidden sm:inline">synthetic cohort · n=22</span>
