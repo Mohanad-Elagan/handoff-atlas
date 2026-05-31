@@ -95,11 +95,19 @@ export function PageShell({
           <DemoModeBanner />
 
           {(title || eyebrow || description || actions) && (
-            <div className="border-b border-slate-200 bg-white">
+            <div className="relative border-b border-slate-200 bg-white">
+              <div
+                aria-hidden
+                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/40 to-transparent"
+              />
               <div className="mx-auto max-w-7xl px-4 sm:px-6 py-5 flex flex-wrap items-start justify-between gap-3">
                 <div>
                   {eyebrow && (
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
+                    <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
+                      <span
+                        aria-hidden
+                        className="inline-block h-3 w-[3px] rounded-full bg-gradient-to-b from-sky-500 to-sky-600"
+                      />
                       {eyebrow}
                     </p>
                   )}

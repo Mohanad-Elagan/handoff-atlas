@@ -141,9 +141,9 @@ function Landing() {
           <div className="grid items-start gap-6 lg:grid-cols-[0.92fr_1.08fr]">
             {/* LEFT — problem statement + pathway mini-map */}
             <div className="pt-1">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-sky-300/90 font-semibold">
+              <Eyebrow tone="dark">
                 Disengagement is not a single event. It is a pathway failure.
-              </p>
+              </Eyebrow>
               <h1 className="mt-2.5 text-[30px] sm:text-[38px] lg:text-[44px] font-semibold tracking-tight text-white leading-[1.06] text-balance">
                 Find the{" "}
                 <span className="bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">
@@ -207,6 +207,12 @@ function Landing() {
             </div>
           </div>
         </div>
+
+        {/* intentional dark→light seam */}
+        <div
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent"
+        />
       </header>
 
       {/* === Three explanation blocks === */}
@@ -235,9 +241,7 @@ function Landing() {
         <div className="rounded-2xl border border-[var(--line-hairline)] bg-white p-4 sm:p-5 relative shadow-[0_1px_0_rgba(15,23,42,0.04),0_24px_60px_-40px_rgba(15,23,42,0.25)]">
           <div className="flex flex-wrap items-end justify-between gap-2 mb-3">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-                Care Pathway Intelligence Canvas
-              </p>
+              <Eyebrow>Care Pathway Intelligence Canvas</Eyebrow>
               <h2 className="text-base sm:text-lg font-semibold text-slate-900 mt-0.5">
                 Where is care continuity breaking right now?
               </h2>
@@ -257,9 +261,7 @@ function Landing() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
         <div className="flex items-end justify-between flex-wrap gap-2 mb-4">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-              Example handoffs
-            </p>
+            <Eyebrow>Example handoffs</Eyebrow>
             <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
               Three pathway failure modes — end-to-end
             </h2>
@@ -287,9 +289,7 @@ function Landing() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
           <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8 items-start">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-                Why this is different
-              </p>
+              <Eyebrow>Why this is different</Eyebrow>
               <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
                 A care-handoff intelligence surface — not another mental-health app.
               </h2>
@@ -315,9 +315,7 @@ function Landing() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
         <div className="grid gap-8 lg:grid-cols-2">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-              Who this is for
-            </p>
+            <Eyebrow>Who this is for</Eyebrow>
             <h2 className="mt-1 text-xl font-semibold tracking-tight text-slate-950">
               Built for people studying and supporting care continuity
             </h2>
@@ -342,9 +340,7 @@ function Landing() {
           </div>
 
           <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-              What this is not
-            </p>
+            <Eyebrow>What this is not</Eyebrow>
             <h2 className="mt-1 text-xl font-semibold tracking-tight text-slate-950">
               Clear boundaries, by design
             </h2>
@@ -363,9 +359,7 @@ function Landing() {
       {/* === EVIDENCE ROADMAP === */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10 border-t border-slate-200">
         <div className="mb-4">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-            Evidence roadmap
-          </p>
+          <Eyebrow>Evidence roadmap</Eyebrow>
           <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-slate-950">
             Designed from day one for outcome validation
           </h2>
@@ -558,6 +552,32 @@ function StatusBadge({
       <span className={"h-1.5 w-1.5 rounded-full " + dot} />
       {label}
     </span>
+  );
+}
+
+function Eyebrow({
+  children,
+  tone = "light",
+}: {
+  children: React.ReactNode;
+  tone?: "light" | "dark";
+}) {
+  return (
+    <p
+      className={
+        "flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] font-semibold " +
+        (tone === "dark" ? "text-sky-300/90" : "text-sky-700")
+      }
+    >
+      <span
+        aria-hidden
+        className={
+          "inline-block h-3 w-[3px] rounded-full bg-gradient-to-b " +
+          (tone === "dark" ? "from-sky-400 to-cyan-300" : "from-sky-500 to-sky-600")
+        }
+      />
+      {children}
+    </p>
   );
 }
 
