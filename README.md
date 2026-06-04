@@ -315,7 +315,7 @@ This is a **TanStack Start SSR app** (not a static export). HTML is server-rende
 
 1. Push this repo to GitHub: [Mohanad-Elagan/handoff-atlas](https://github.com/Mohanad-Elagan/handoff-atlas).
 2. Go to [vercel.com/new](https://vercel.com/new) → **Import** the repository.
-3. Leave defaults: **Build Command** `npm run build`, **Install Command** `npm install`, **Output Directory** `dist` (or empty so Vercel auto-detects). Do **not** set `dist/client` — that static-only path causes a platform `404: NOT_FOUND`.
+3. Leave defaults: **Build Command** `npm run build`, **Install Command** `npm install`, **Output Directory** `dist` (set in `vercel.json`). Do **not** use `dist/client` — that causes a platform `404: NOT_FOUND`.
 4. Deploy. You get a free `*.vercel.app` URL (HTTPS included).
 
 **Optional env vars in Vercel → Project → Settings → Environment Variables**

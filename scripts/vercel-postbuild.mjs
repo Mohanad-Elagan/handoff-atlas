@@ -1,12 +1,11 @@
 /**
- * Nitro's Vercel preset routes catch-all traffic to /__server, which maps to
- * functions/__server.func in the Build Output API. The Vite integration emits
- * the server bundle at dist/server without creating that function directory when
- * observability routes are empty. This script links dist/server and dist/client
- * into the layout Vercel expects (functions + static).
+ * Materialize Vercel Build Output API paths under dist/:
+ *   functions/__server.func  (from server/)
+ *   static/                  (from client/)
+ * Vercel Linux builders need real files, not directory junctions.
  */
-import { access, cp, mkdir, symlink } from "node:fs/promises";
-import { dirname, join, relative } from "node:path";
+import { access, cp, mkdir, rm } from "node:fs/promises";
+import { dirname, join } from "node:path";
 
 const root = join(process.cwd(), "dist");
 const configPath = join(root, "config.json");
@@ -24,16 +23,12 @@ async function exists(path) {
   }
 }
 
-async function linkOrCopy(target, linkPath) {
-  if (await exists(linkPath)) return;
-  await mkdir(dirname(linkPath), { recursive: true });
-  const linkTarget =
-    "./" + relative(dirname(linkPath), target).replace(/\\/g, "/");
-  try {
-    await symlink(linkTarget, linkPath, "junction");
-  } catch {
-    await cp(target, linkPath, { recursive: true });
+async function replaceWithCopy(source, dest) {
+  if (await exists(dest)) {
+    await rm(dest, { recursive: true, force: true });
   }
+  await mkdir(dirname(dest), { recursive: true });
+  await cp(source, dest, { recursive: true, dereference: true });
 }
 
 if (process.env.NITRO_PRESET && process.env.NITRO_PRESET !== "vercel") {
@@ -41,8 +36,15 @@ if (process.env.NITRO_PRESET && process.env.NITRO_PRESET !== "vercel") {
 }
 
 if (!(await exists(configPath)) || !(await exists(serverDir))) {
-  process.exit(0);
+  console.error(
+    "[vercel-postbuild] Missing dist/config.json or dist/server — skip.",
+  );
+  process.exit(1);
 }
 
-await linkOrCopy(serverDir, funcDir);
-await linkOrCopy(clientDir, staticDir);
+await replaceWithCopy(serverDir, funcDir);
+if (await exists(clientDir)) {
+  await replaceWithCopy(clientDir, staticDir);
+}
+
+console.log("[vercel-postbuild] OK:", funcDir, staticDir);
