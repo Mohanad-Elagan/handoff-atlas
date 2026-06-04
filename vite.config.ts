@@ -11,9 +11,19 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 // Nitro deploy bundle (Vercel preset). `vite build` emits a Vercel-compatible output;
 // packaging only — dev and app behavior are unchanged. Public demo needs NO env vars.
 // Override preset locally: NITRO_PRESET=cloudflare-module (see wrangler.jsonc).
+const nitroPreset = process.env.NITRO_PRESET ?? "vercel";
+
 export default defineConfig({
   nitro: {
-    preset: process.env.NITRO_PRESET ?? "vercel",
+    preset: nitroPreset,
+    // Lovable defaults to dist/{client,server}; Vercel needs Build Output API at .vercel/output.
+    ...(nitroPreset === "vercel" && {
+      output: {
+        dir: ".vercel/output",
+        serverDir: ".vercel/output/functions/__server.func",
+        publicDir: ".vercel/output/static",
+      },
+    }),
   },
   tanstackStart: {
     server: { entry: "server" },

@@ -1,18 +1,13 @@
 /**
- * Materialize Vercel Build Output API paths under dist/:
- *   functions/__server.func  (from server/)
- *   static/                  (from client/)
- * Vercel Linux builders need real files, not directory junctions.
+ * Fallback: if the build still emitted dist/ instead of .vercel/output/, copy the
+ * Build Output API layout Vercel expects. Skip when .vercel/output is already valid.
  */
-import { access, cp, mkdir, rm } from "node:fs/promises";
+import { access, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
-const root = join(process.cwd(), "dist");
-const configPath = join(root, "config.json");
-const serverDir = join(root, "server");
-const clientDir = join(root, "client");
-const funcDir = join(root, "functions", "__server.func");
-const staticDir = join(root, "static");
+const root = process.cwd();
+const out = join(root, ".vercel", "output");
+const dist = join(root, "dist");
 
 async function exists(path) {
   try {
@@ -35,16 +30,22 @@ if (process.env.NITRO_PRESET && process.env.NITRO_PRESET !== "vercel") {
   process.exit(0);
 }
 
-if (!(await exists(configPath)) || !(await exists(serverDir))) {
-  console.error(
-    "[vercel-postbuild] Missing dist/config.json or dist/server — skip.",
-  );
+const funcIndex = join(out, "functions", "__server.func", "index.mjs");
+if ((await exists(join(out, "config.json"))) && (await exists(funcIndex))) {
+  console.log("[vercel-postbuild] .vercel/output already valid — skip.");
+  process.exit(0);
+}
+
+if (!(await exists(join(dist, "config.json")))) {
+  console.error("[vercel-postbuild] No dist/config.json — cannot assemble output.");
   process.exit(1);
 }
 
-await replaceWithCopy(serverDir, funcDir);
-if (await exists(clientDir)) {
-  await replaceWithCopy(clientDir, staticDir);
+await mkdir(out, { recursive: true });
+await replaceWithCopy(join(dist, "server"), join(out, "functions", "__server.func"));
+if (await exists(join(dist, "client"))) {
+  await replaceWithCopy(join(dist, "client"), join(out, "static"));
 }
+await writeFile(join(out, "config.json"), await readFile(join(dist, "config.json")));
 
-console.log("[vercel-postbuild] OK:", funcDir, staticDir);
+console.log("[vercel-postbuild] Assembled .vercel/output from dist/");
