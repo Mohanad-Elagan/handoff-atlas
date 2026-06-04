@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc></url>
+  <url><loc>/simulator</loc></url>
+  <url><loc>/dashboard</loc></url>
+  <url><loc>/checkin</loc></url>
+  <url><loc>/analytics</loc></url>
+  <url><loc>/data</loc></url>
+  <url><loc>/model</loc></url>
+  <url><loc>/research</loc></url>
+  <url><loc>/admin</loc></url>
+</urlset>

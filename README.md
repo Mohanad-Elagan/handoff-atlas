@@ -326,6 +326,13 @@ npm run deploy         # = wrangler deploy
 - **Build the public demo without real `VITE_SUPABASE_*` variables.** `VITE_*` values are inlined into the client bundle at build time, so building with real values would ship them to the browser and switch the client out of demo mode. Leave them unset to keep the public demo synthetic-only.
 - **Connected instance (optional):** to back the app with your own Supabase project, set the Supabase variables (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID`) in your hosting provider's secret store. Do **not** commit `.env`.
 - Ensure Supabase **Row Level Security** policies are appropriate for your deployment. The bundled demo policies are intentionally permissive for a synthetic prototype and **must be tightened** before any non-synthetic use.
+- **`VITE_SITE_URL` (optional, recommended with a custom domain):** set at build time to your public origin (e.g. `https://handoff-atlas.example.com`, no trailing slash) so Open Graph and Twitter cards use absolute image URLs. Static assets (`/favicon.svg`, `/og-image.svg`, `/robots.txt`) live in `public/` and are copied into the client bundle.
+
+### Custom domain (Cloudflare)
+
+1. Add your domain to Cloudflare (nameservers on Cloudflare).
+2. In `wrangler.jsonc`, uncomment the `routes` entry and set your hostname, or add the domain in the dashboard: **Workers & Pages → handoff-atlas → Settings → Domains & Routes → Add custom domain**.
+3. Build with `VITE_SITE_URL=https://your-domain` (optional but best for link previews), then `npm run deploy`.
 
 ## Future work
 

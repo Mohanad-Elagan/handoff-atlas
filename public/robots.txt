@@ -1,0 +1,5 @@
+# Handoff Atlas — public research preview (synthetic data only)
+User-agent: *
+Allow: /
+
+Sitemap: /sitemap.xml

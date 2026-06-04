@@ -1,7 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "tanstack-start-app",
+  "name": "handoff-atlas",
   "compatibility_date": "2025-09-24",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "src/server.ts",
+  "main": "src/server.ts"
+  // Custom domain (zone must be on Cloudflare): uncomment and set your hostname, then redeploy.
+  // "routes": [{ "pattern": "handoff-atlas.example.com", "custom_domain": true }]
 }

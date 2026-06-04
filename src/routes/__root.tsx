@@ -11,6 +11,18 @@ import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
 
+/** Optional production origin for absolute Open Graph / Twitter URLs (set VITE_SITE_URL at build). */
+function siteOrigin(): string {
+  const raw = import.meta.env.VITE_SITE_URL as string | undefined;
+  if (!raw || raw.trim() === "") return "";
+  return raw.replace(/\/$/, "");
+}
+
+function absoluteAsset(path: string): string {
+  const origin = siteOrigin();
+  return origin ? `${origin}${path}` : path;
+}
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -69,33 +81,51 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Handoff Atlas — Mental-health care-handoff intelligence" },
-      {
-        name: "description",
-        content:
-          "A data-driven map of where mental-health care breaks — and how to keep people connected. Clinician-supervised research prototype; synthetic data only.",
-      },
-      { name: "author", content: "Handoff Atlas" },
-      { property: "og:title", content: "Handoff Atlas" },
-      {
-        property: "og:description",
-        content:
-          "A data-driven map of where mental-health care breaks across the handoff pathway — and how to keep people connected.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-    ],
-  }),
+  head: () => {
+    const origin = siteOrigin();
+    const ogImage = absoluteAsset("/og-image.svg");
+    const ogDescription =
+      "A data-driven map of where mental-health care breaks across the handoff pathway — and how to keep people connected.";
+
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "theme-color", content: "#020617" },
+        { title: "Handoff Atlas — Mental-health care-handoff intelligence" },
+        {
+          name: "description",
+          content:
+            "A data-driven map of where mental-health care breaks — and how to keep people connected. Clinician-supervised research prototype; synthetic data only.",
+        },
+        { name: "author", content: "Handoff Atlas" },
+        { property: "og:title", content: "Handoff Atlas" },
+        { property: "og:description", content: ogDescription },
+        { property: "og:type", content: "website" },
+        { property: "og:image", content: ogImage },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        {
+          property: "og:image:alt",
+          content: "Handoff Atlas — care-handoff intelligence research preview",
+        },
+        ...(origin ? [{ property: "og:url", content: origin }] : []),
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: "Handoff Atlas" },
+        { name: "twitter:description", content: ogDescription },
+        { name: "twitter:image", content: ogImage },
+        {
+          name: "twitter:image:alt",
+          content: "Handoff Atlas — care-handoff intelligence research preview",
+        },
+      ],
+      links: [
+        { rel: "stylesheet", href: appCss },
+        { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+        { rel: "apple-touch-icon", href: "/favicon.svg" },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
