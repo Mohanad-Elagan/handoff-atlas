@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "preview:worker": "wrangler dev",
     "deploy": "wrangler deploy",
+    "deploy:vercel": "vercel deploy --prebuilt",
     "lint": "eslint .",
     "format": "prettier --write ."
   },

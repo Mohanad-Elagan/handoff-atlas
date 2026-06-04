@@ -7,15 +7,14 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-// @cloudflare/vite-plugin builds from this — wrangler.jsonc main alone is insufficient.
 //
-// `nitro: true` enables the Nitro deploy build (cloudflare-module preset) so that
-// `vite build` emits a deployable Cloudflare Worker bundle plus a generated deploy
-// config. Without it the production build only emits SSR assets and is not
-// directly deployable. This affects packaging only — dev and app behavior are
-// unchanged. The public demo still requires NO environment variables.
+// Nitro deploy bundle (Vercel preset). `vite build` emits a Vercel-compatible output;
+// packaging only — dev and app behavior are unchanged. Public demo needs NO env vars.
+// Override preset locally: NITRO_PRESET=cloudflare-module (see wrangler.jsonc).
 export default defineConfig({
-  nitro: true,
+  nitro: {
+    preset: process.env.NITRO_PRESET ?? "vercel",
+  },
   tanstackStart: {
     server: { entry: "server" },
   },

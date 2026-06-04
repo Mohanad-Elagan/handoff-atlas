@@ -201,7 +201,7 @@ Planned quantitative modules (illustrated as "planned/future" in-app; **not yet 
 - **shadcn/ui** primitives
 - **Supabase** (Postgres + Auth + RLS scaffolding)
 - **TypeScript** (strict mode)
-- Build/deploy target: **Cloudflare** (`@cloudflare/vite-plugin`, `wrangler.jsonc`)
+- Build/deploy target: **Vercel** (Nitro `vercel` preset); optional **Cloudflare Workers** via `NITRO_PRESET=cloudflare-module`
 
 ## Demo mode (no Supabase required)
 
@@ -303,22 +303,54 @@ npm run build
 # Development-mode build: npm run build:dev
 ```
 
-Outputs a client bundle (`dist/client`) and a deployable Cloudflare Worker SSR bundle (`dist/server`, including a generated `wrangler.json` and a `.wrangler/deploy/config.json` redirect that `wrangler` reads automatically).
+Outputs a client bundle (`dist/client`) and a Nitro server bundle (`dist/server`) for the active deploy preset (default: **Vercel**).
 
 ## Deployment notes
 
-This is a **TanStack Start SSR app** that builds to a **Cloudflare Worker** (via the Nitro `cloudflare-module` preset, enabled by `nitro: true` in `vite.config.ts`). It is **not** a static site — there is no static `index.html`; HTML is server-rendered by the Worker. Plain static hosts (e.g. zero-config Vercel/Netlify) are therefore **not** a drop-in target without a platform-specific server adapter.
+This is a **TanStack Start SSR app** (not a static export). HTML is server-rendered via **Nitro**; the default preset is **`vercel`** (`vite.config.ts`). The public synthetic demo needs **no environment variables**.
 
-### Deploy to Cloudflare Workers
+### Deploy to Vercel (recommended)
+
+**Git import (easiest)**
+
+1. Push this repo to GitHub: [Mohanad-Elagan/handoff-atlas](https://github.com/Mohanad-Elagan/handoff-atlas).
+2. Go to [vercel.com/new](https://vercel.com/new) → **Import** the repository.
+3. Leave defaults: **Build Command** `npm run build`, **Install Command** `npm install`. Vercel detects the Nitro output automatically.
+4. Deploy. You get a free `*.vercel.app` URL (HTTPS included).
+
+**Optional env vars in Vercel → Project → Settings → Environment Variables**
+
+| Variable | When |
+|----------|------|
+| *(none)* | Public synthetic demo (recommended) |
+| `VITE_SITE_URL` | Your production URL, no trailing slash — better Open Graph previews (e.g. `https://handoff-atlas.vercel.app`) |
+
+**Custom domain on Vercel**
+
+1. **Project → Settings → Domains** → add `mohanad-elagan.com` (or `www`).
+2. Vercel shows DNS records to add at your registrar (often simpler than Cloudflare nameserver migration).
+3. Set `VITE_SITE_URL=https://mohanad-elagan.com` for production builds, redeploy.
+
+**CLI**
 
 ```bash
 npm install
-npm run build          # emits the deployable Worker + generated wrangler config
-npx wrangler login     # one-time, authenticates the Cloudflare CLI
-npm run deploy         # = wrangler deploy
+npm run build
+npx vercel deploy --prebuilt   # or: npx vercel --prod after linking the project
 ```
 
-`npm run build` must run **before** deploying: the build generates the Worker bundle and a `.wrangler/deploy/config.json` redirect, so `wrangler deploy` picks up the built output automatically (the `main` in the root `wrangler.jsonc` is intentionally overridden by the generated config). To preview the built Worker locally, run `npm run build` then `npm run preview:worker` (= `wrangler dev`).
+### Deploy to Cloudflare Workers (optional)
+
+Build with the Cloudflare preset, then use Wrangler:
+
+```bash
+# PowerShell
+$env:NITRO_PRESET="cloudflare-module"; npm run build
+npx wrangler login
+npm run deploy
+```
+
+`npm run preview:worker` previews the Cloudflare build locally (`wrangler dev`) after a `cloudflare-module` build.
 
 ### Environment variables
 
@@ -328,11 +360,9 @@ npm run deploy         # = wrangler deploy
 - Ensure Supabase **Row Level Security** policies are appropriate for your deployment. The bundled demo policies are intentionally permissive for a synthetic prototype and **must be tightened** before any non-synthetic use.
 - **`VITE_SITE_URL` (optional, recommended with a custom domain):** set at build time to your public origin (e.g. `https://handoff-atlas.example.com`, no trailing slash) so Open Graph and Twitter cards use absolute image URLs. Static assets (`/favicon.svg`, `/og-image.svg`, `/robots.txt`) live in `public/` and are copied into the client bundle.
 
-### Custom domain (Cloudflare)
+### Custom domain (Cloudflare only)
 
-1. Add your domain to Cloudflare (nameservers on Cloudflare).
-2. In `wrangler.jsonc`, uncomment the `routes` entry and set your hostname, or add the domain in the dashboard: **Workers & Pages → handoff-atlas → Settings → Domains & Routes → Add custom domain**.
-3. Build with `VITE_SITE_URL=https://your-domain` (optional but best for link previews), then `npm run deploy`.
+If you deploy to Workers instead of Vercel: add the zone to Cloudflare, fix nameservers, then **Workers & Pages → handoff-atlas → Domains & Routes**.
 
 ## Future work
 
