@@ -191,7 +191,7 @@ function Landing() {
               <div className="mt-2 flex items-start gap-1.5 rounded-md border border-sky-400/30 bg-sky-400/10 px-2.5 py-1.5 text-[11px] text-sky-100 leading-relaxed">
                 <span className="mt-1 h-1.5 w-1.5 rounded-full bg-sky-400 shrink-0" />
                 <span className="font-medium">
-                  Transparent estimate · Synthetic example data · Built for validation
+                  Transparent estimate · Synthetic example data · Research prototype
                 </span>
               </div>
             </div>
@@ -201,8 +201,8 @@ function Landing() {
               <HandoffTester />
               <p className="mt-3 text-[11px] text-slate-400 leading-relaxed">
                 Handoff Atlas is not a diagnostic, treatment, or emergency tool. It does not replace
-                licensed clinical care. Your inputs are not stored — do not enter personal health
-                information.
+                licensed clinical care. Your inputs stay in memory for this session only and are not
+                saved to a server — do not enter personal health information.
               </p>
             </div>
           </div>
@@ -379,7 +379,8 @@ function Landing() {
               Validation target
             </div>
             <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">
-              Future outcome validation against next-step completion and time-to-disengagement.
+              Outcome validation against next-step completion and time-to-disengagement (planned
+              study).
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-4">
@@ -417,7 +418,8 @@ function Landing() {
               </a>
             </Button>
             <p className="mt-2 text-[11px] text-slate-500">
-              Please do not send personal health information. No data is collected on this site.
+              Please do not send personal health information. This preview keeps demo activity in
+              your browser session only — nothing is saved to a server.
             </p>
           </div>
         </div>
@@ -436,7 +438,7 @@ function Landing() {
             <SafetyLimit>Not for treatment decisions</SafetyLimit>
             <SafetyLimit>Not for real patient data</SafetyLimit>
             <SafetyLimit>Not a replacement for a clinician</SafetyLimit>
-            <SafetyLimit>Synthetic data only · inputs are not stored</SafetyLimit>
+            <SafetyLimit>Synthetic data only · session inputs not saved to a server</SafetyLimit>
           </div>
           <div className="mt-3 rounded-lg border border-amber-300 bg-amber-100/60 px-3 py-2.5 text-sm text-amber-950 leading-relaxed">
             If you are in immediate danger or crisis, contact emergency services or a local crisis

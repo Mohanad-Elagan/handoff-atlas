@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { PageShell } from "@/components/SiteLayout";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -32,6 +32,7 @@ import {
   Brain,
   X,
 } from "lucide-react";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/dashboard")({
   component: Dashboard,
@@ -57,6 +58,7 @@ function Dashboard() {
   const [rows, setRows] = useState<Row[]>([]);
   const [followups, setFollowups] = useState<Tables<"followups">[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [stage, setStage] = useState<StageKey | "all">("all");
   const [risk, setRisk] = useState("all");
@@ -65,18 +67,25 @@ function Dashboard() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [inspectorOpen, setInspectorOpen] = useState(false);
 
-  useEffect(() => {
-    (async () => {
-      const { data: clients } = await supabase
+  const loadPanel = useCallback(async () => {
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const { data: clients, error: clientsError } = await supabase
         .from("clients")
         .select("id, display_id, stage, assigned_clinician")
         .order("display_id");
-      const { data: ckins } = await supabase
+      if (clientsError) throw clientsError;
+
+      const { data: ckins, error: checkinsError } = await supabase
         .from("checkins")
         .select("*")
         .not("client_id", "is", null)
         .order("created_at", { ascending: false });
-      const { data: fu } = await supabase.from("followups").select("*");
+      if (checkinsError) throw checkinsError;
+
+      const { data: fu, error: followupsError } = await supabase.from("followups").select("*");
+      if (followupsError) throw followupsError;
 
       const latest = new Map<string, Tables<"checkins">>();
       for (const c of ckins ?? []) {
@@ -103,14 +112,25 @@ function Dashboard() {
       });
       setRows(out);
       setFollowups(fu ?? []);
-      setLoading(false);
-      // auto-select highest-risk client
       const sorted = [...out]
         .filter((r) => r.risk !== null)
         .sort((a, b) => (b.risk ?? 0) - (a.risk ?? 0));
       if (sorted[0]) setSelectedId(sorted[0].id);
-    })();
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Could not load the synthetic research cohort.";
+      setLoadError(message);
+      setRows([]);
+      setFollowups([]);
+      toast.error(message);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    loadPanel();
+  }, [loadPanel]);
 
   const filtered = useMemo(() => {
     return rows.filter((r) => {
@@ -181,7 +201,7 @@ function Dashboard() {
     <PageShell
       eyebrow="Command center · synthetic research cohort"
       title="Care-continuity intelligence"
-      description="Where, why, and how care-disengagement risk is forming across your panel — mapped to pathway stage and cognitive-emotional friction mechanism."
+      description="Where, why, and how care-disengagement risk is forming across the synthetic research cohort — mapped to pathway stage and cognitive-emotional friction mechanism."
       actions={
         <Button asChild variant="outline" className="border-slate-300">
           <Link to="/analytics">
@@ -368,7 +388,21 @@ function Dashboard() {
           <section className="space-y-4">
             {loading ? (
               <div className="rounded-xl border border-slate-200 bg-white p-8 text-sm text-slate-500">
-                Loading panel…
+                Loading synthetic cohort…
+              </div>
+            ) : loadError ? (
+              <div className="rounded-xl border border-rose-200 bg-rose-50/50 p-8 text-center space-y-3">
+                <p className="text-sm text-rose-900">{loadError}</p>
+                <p className="text-xs text-rose-800/80">
+                  The dashboard needs the built-in synthetic cohort or a configured Supabase demo.
+                </p>
+                <Button variant="outline" className="border-rose-300" onClick={() => loadPanel()}>
+                  Retry
+                </Button>
+              </div>
+            ) : rows.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-sm text-slate-500 text-center">
+                No synthetic clients loaded. Try refreshing the page.
               </div>
             ) : filtered.length === 0 ? (
               <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-sm text-slate-500 text-center">
@@ -620,7 +654,7 @@ function DemoCaseSelector({
   ];
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-3 flex flex-wrap items-center gap-2">
-      <div className="text-[10px] uppercase tracking-[0.18em] text-slate-500 font-semibold mr-1">
+      <div className="text-[10px] uppercase tracking-wide text-slate-500 font-semibold mr-1">
         Demo case
       </div>
       {cases.map((c) => {

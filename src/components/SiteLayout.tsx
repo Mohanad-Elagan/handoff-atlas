@@ -103,7 +103,7 @@ export function PageShell({
               <div className="mx-auto max-w-7xl px-4 sm:px-6 py-5 flex flex-wrap items-start justify-between gap-3">
                 <div>
                   {eyebrow && (
-                    <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
+                    <p className="flex items-center gap-2 text-[10px] uppercase tracking-wide text-sky-700 font-semibold">
                       <span
                         aria-hidden
                         className="inline-block h-3 w-[3px] rounded-full bg-gradient-to-b from-sky-500 to-sky-600"

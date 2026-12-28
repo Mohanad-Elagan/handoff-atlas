@@ -90,11 +90,12 @@ function CheckinPage() {
               <CheckCircle2 className="h-6 w-6 text-emerald-600" />
             </div>
             <h2 className="mt-4 text-xl font-semibold text-slate-900">
-              Thank you — your responses were recorded
+              Thank you — your demo check-in was saved
             </h2>
             <p className="mt-2 text-sm text-slate-600 max-w-md mx-auto">
-              Your check-in helps your care team understand what might make the next step harder,
-              and how to support you. This tool does not provide diagnosis or emergency support.
+              In this research preview, responses stay in your browser session&apos;s synthetic
+              store only — not sent to a real care team. This tool does not provide diagnosis or
+              emergency support.
             </p>
             <p className="mt-3 text-xs text-amber-800">
               If you are in immediate danger or crisis, contact emergency services or a local crisis
@@ -128,15 +129,15 @@ function CheckinPage() {
       <div className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
         {/* header strip */}
         <div className="mb-6">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-sky-700 font-semibold">
-            Care Disengagement Friction Scale · 60–90s
+          <p className="text-[10px] uppercase tracking-wide text-sky-700 font-semibold">
+            Care Disengagement Friction Scale · synthetic demo · 60–90s
           </p>
           <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-950">
             How are things going with your next step in care?
           </h1>
           <p className="mt-2 text-sm text-slate-600 max-w-xl leading-relaxed">
-            Take your time. There are no right answers. Your responses help your care team
-            understand what might be in the way.
+            Take your time. There are no right answers. In this research preview, responses
+            illustrate how friction signals map to pathway stage — not a live clinical workflow.
           </p>
         </div>
 

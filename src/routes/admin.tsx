@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { STAGES, MECHANISM_LABEL, stageLabel } from "@/lib/cdfs";
+import { toast } from "sonner";
 import {
   Download,
   Users,
@@ -15,7 +16,7 @@ import {
   ShieldAlert,
   Rocket,
   CheckCircle2,
-  GitBranch,
+  Copy,
 } from "lucide-react";
 export const Route = createFileRoute("/admin")({
   component: Admin,
@@ -35,6 +36,36 @@ function Admin() {
       setCheckins(ck.data ?? []);
     })();
   }, []);
+
+  function buildExportPayload() {
+    return {
+      exported_at: new Date().toISOString(),
+      synthetic_only: true,
+      clients,
+      checkins,
+    };
+  }
+
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify(buildExportPayload(), null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "handoff_atlas_synthetic_export.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function copyJSON() {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(buildExportPayload(), null, 2));
+      toast.success("Copied JSON to clipboard");
+    } catch {
+      toast.error("Could not copy JSON — try Export JSON instead.");
+    }
+  }
 
   function exportCSV() {
     const headers = [
@@ -153,17 +184,25 @@ function Admin() {
           <Card>
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
-                <Download className="h-4 w-4" /> Export synthetic research CSV
+                <Download className="h-4 w-4" /> Export synthetic research data
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <p className="text-sm text-slate-600">
-                Download all synthetic check-ins with risk scores and mechanisms. Synthetic data
-                only.
+                Download or copy all synthetic check-ins with risk scores and mechanisms. Synthetic
+                data only.
               </p>
-              <Button onClick={exportCSV} className="bg-sky-600 hover:bg-sky-700">
-                <Download className="h-4 w-4" /> Download CSV
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                <Button onClick={exportCSV} className="bg-sky-600 hover:bg-sky-700">
+                  <Download className="h-4 w-4" /> Download CSV
+                </Button>
+                <Button onClick={exportJSON} variant="outline" className="border-slate-300">
+                  <Download className="h-4 w-4" /> Export JSON
+                </Button>
+                <Button onClick={copyJSON} variant="outline" className="border-slate-300">
+                  <Copy className="h-4 w-4" /> Copy JSON
+                </Button>
+              </div>
             </CardContent>
           </Card>
 
@@ -183,21 +222,22 @@ function Admin() {
                 Check-in screen shows a crisis pointer: "If you are in immediate danger or crisis,
                 contact emergency services or a local crisis hotline."
               </p>
-              <p>Data policy: synthetic only. No real PHI. RLS-protected demo tables.</p>
+              <p>
+                Data policy: synthetic only. No real PHI. In preview mode, demo edits stay in your
+                browser session and are not saved to a server.
+              </p>
             </CardContent>
           </Card>
 
-          {/* === Handoff Readiness === */}
           <Card className="lg:col-span-2 border-slate-200 bg-gradient-to-br from-white to-slate-50">
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2 text-slate-900">
-                <Rocket className="h-4 w-4 text-sky-700" aria-hidden /> Handoff readiness — GitHub &
-                Cursor/Codex
+                <Rocket className="h-4 w-4 text-sky-700" aria-hidden /> Publication readiness
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-5">
               <div>
-                <div className="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-semibold mb-2">
+                <div className="text-[10px] uppercase tracking-wide text-slate-500 font-semibold mb-2">
                   Current status
                 </div>
                 <ul className="grid sm:grid-cols-2 gap-2">
@@ -205,7 +245,7 @@ function Admin() {
                     "Synthetic data only — no real PHI",
                     "Prototype scoring only (rule-based CDFS)",
                     "Supabase-ready schema with RLS scaffolding",
-                    "Export-ready for GitHub",
+                    "CSV and JSON export for research review",
                     "Clinician-supervised, non-diagnostic framing",
                     "Crisis pointer surfaced on client-facing pages",
                   ].map((s) => (
@@ -223,21 +263,10 @@ function Admin() {
                 </ul>
               </div>
 
-              <div>
-                <div className="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-semibold mb-2 flex items-center gap-1.5">
-                  <GitBranch className="h-3 w-3" aria-hidden /> Recommended next step
-                </div>
-                <div className="rounded-md border border-sky-200 bg-sky-50/60 px-3 py-2 text-sm text-slate-800">
-                  Export to GitHub and run a code audit in Cursor / Codex — focus on typing
-                  tightening, route-level error states, and consolidating mechanism scoring
-                  utilities.
-                </div>
-              </div>
-
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <div className="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-semibold mb-2">
-                    Future engineering work
+                  <div className="text-[10px] uppercase tracking-wide text-slate-500 font-semibold mb-2">
+                    Engineering roadmap (beyond this demo)
                   </div>
                   <ul className="space-y-1.5 text-sm text-slate-700">
                     {[
@@ -257,8 +286,8 @@ function Admin() {
                   </ul>
                 </div>
                 <div>
-                  <div className="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-semibold mb-2">
-                    Future statistical methods work
+                  <div className="text-[10px] uppercase tracking-wide text-slate-500 font-semibold mb-2">
+                    Methods roadmap (beyond this demo)
                   </div>
                   <ul className="space-y-1.5 text-sm text-slate-700">
                     {[
