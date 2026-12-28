@@ -1,6 +1,16 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { MapPin, AlertTriangle, Lightbulb, ArrowRight, Zap } from "lucide-react";
+import {
+  MapPin,
+  AlertTriangle,
+  Lightbulb,
+  ArrowRight,
+  Zap,
+  Copy,
+  Download,
+  Save,
+} from "lucide-react";
+import { toast } from "sonner";
 import { StageKey, MechanismKey } from "@/lib/cdfs";
 import { simulateHandoff } from "@/lib/handoff";
 import { RiskFingerprint } from "@/components/RiskFingerprint";
@@ -105,6 +115,15 @@ const PRESETS: { label: string; scenario: Scenario }[] = [
   },
 ];
 
+const DRAFT_KEY = "handoff-atlas-handoff-draft";
+
+type DraftPayload = {
+  saved_at: string;
+  inputs: Scenario;
+  activePreset: string | null;
+  result: ReturnType<typeof simulateHandoff>;
+};
+
 /**
  * "Test a handoff" — the compact simulator that anchors the Handoff Studio hero.
  * Synthetic, prototype rule-based scoring only (shared with /simulator).
@@ -131,6 +150,63 @@ export function HandoffTester() {
       .sort((a, b) => b[1] - a[1]);
     return entries.length ? entries[0][0] : undefined;
   }, [result.mechanisms, primary]);
+
+  function buildPayload(): DraftPayload {
+    return {
+      saved_at: new Date().toISOString(),
+      inputs: { stage, primary, barrier, clarity, hope, missedStep },
+      activePreset,
+      result,
+    };
+  }
+
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const draft = JSON.parse(raw) as DraftPayload;
+      if (!draft.inputs) return;
+      setStage(draft.inputs.stage);
+      setPrimary(draft.inputs.primary);
+      setBarrier(draft.inputs.barrier);
+      setClarity(draft.inputs.clarity);
+      setHope(draft.inputs.hope);
+      setMissedStep(draft.inputs.missedStep);
+      setActivePreset(draft.activePreset);
+    } catch {
+      sessionStorage.removeItem(DRAFT_KEY);
+    }
+  }, []);
+
+  function saveDraft() {
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(buildPayload()));
+      toast.success("Draft saved for this browser session");
+    } catch {
+      toast.error("Could not save draft in this browser.");
+    }
+  }
+
+  async function copyJson() {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(buildPayload(), null, 2));
+      toast.success("Copied JSON to clipboard");
+    } catch {
+      toast.error("Could not copy JSON — try Export JSON instead.");
+    }
+  }
+
+  function exportJson() {
+    const blob = new Blob([JSON.stringify(buildPayload(), null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "handoff_atlas_handoff_draft.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
 
   function clearPreset() {
     setActivePreset(null);
@@ -165,7 +241,7 @@ export function HandoffTester() {
       className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm p-4 text-left shadow-[0_30px_80px_-40px_rgba(2,132,199,0.6)]"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] uppercase tracking-[0.18em] text-sky-300 font-semibold inline-flex items-center gap-1.5">
+        <span className="text-[11px] uppercase tracking-wide text-sky-300 font-semibold inline-flex items-center gap-1.5">
           <Zap className="h-3.5 w-3.5" /> Test a handoff
         </span>
         <span className="text-[10px] uppercase tracking-wider font-mono text-slate-400">
@@ -365,16 +441,39 @@ export function HandoffTester() {
         </p>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-[11px] text-slate-400 leading-relaxed">
-            Your inputs are not stored. Do not enter personal health information. Simulated
-            confidence: <span className="text-slate-200 font-medium">{result.confidence}</span>{" "}
-            (uncalibrated).
+            Your inputs stay in memory for this session only and are not saved to a server. Do not
+            enter personal health information. Simulated confidence:{" "}
+            <span className="text-slate-200 font-medium">{result.confidence}</span> (uncalibrated).
           </p>
-          <Link
-            to="/simulator"
-            className="text-xs text-sky-300 hover:text-sky-200 inline-flex items-center gap-1"
-          >
-            Full simulator <ArrowRight className="h-3 w-3" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={saveDraft}
+              className="text-[11px] text-slate-300 hover:text-white inline-flex items-center gap-1 border border-white/10 rounded-md px-2 py-1"
+            >
+              <Save className="h-3 w-3" /> Save draft
+            </button>
+            <button
+              type="button"
+              onClick={copyJson}
+              className="text-[11px] text-slate-300 hover:text-white inline-flex items-center gap-1 border border-white/10 rounded-md px-2 py-1"
+            >
+              <Copy className="h-3 w-3" /> Copy JSON
+            </button>
+            <button
+              type="button"
+              onClick={exportJson}
+              className="text-[11px] text-slate-300 hover:text-white inline-flex items-center gap-1 border border-white/10 rounded-md px-2 py-1"
+            >
+              <Download className="h-3 w-3" /> Export JSON
+            </button>
+            <Link
+              to="/simulator"
+              className="text-xs text-sky-300 hover:text-sky-200 inline-flex items-center gap-1"
+            >
+              Full simulator <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { PageShell } from "@/components/SiteLayout";
 import { RiskFingerprint } from "@/components/RiskFingerprint";
@@ -233,12 +233,12 @@ function SimulatorPage() {
         </div>
 
         <div className="text-center">
-          <a
-            href="/model"
+          <Link
+            to="/model"
             className="text-xs text-sky-700 hover:text-sky-900 inline-flex items-center gap-1"
           >
             See how the underlying scoring works <ArrowRight className="h-3 w-3" />
-          </a>
+          </Link>
         </div>
       </div>
     </PageShell>

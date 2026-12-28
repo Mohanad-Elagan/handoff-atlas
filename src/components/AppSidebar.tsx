@@ -64,7 +64,7 @@ export function AppSidebar() {
               <div className="text-sm font-semibold text-slate-900 tracking-tight">
                 Handoff<span className="text-sky-600">·</span>Atlas
               </div>
-              <div className="text-[9px] uppercase tracking-[0.18em] text-slate-500 font-medium">
+              <div className="text-[9px] uppercase tracking-wide text-slate-500 font-medium">
                 Care-handoff intelligence
               </div>
             </div>
@@ -135,7 +135,7 @@ export function AppSidebar() {
       <SidebarFooter className="border-t border-sidebar-border">
         {!collapsed && (
           <div className="px-3 py-3 space-y-2">
-            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-slate-500 font-semibold">
+            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-slate-500 font-semibold">
               <ShieldCheck className="h-3 w-3 text-slate-400" aria-hidden />
               Prototype use only
             </div>

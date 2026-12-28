@@ -16,7 +16,8 @@ import {
 } from "recharts";
 import { MECHANISM_LABEL, MechanismKey, STAGES, stageLabel } from "@/lib/cdfs";
 import { PathwayMap } from "@/components/PathwayMap";
-import { Download, FlaskConical, Beaker, Microscope } from "lucide-react";
+import { toast } from "sonner";
+import { Download, FlaskConical, Beaker, Microscope, Copy } from "lucide-react";
 
 export const Route = createFileRoute("/analytics")({
   component: Analytics,
@@ -138,6 +139,36 @@ function Analytics() {
     pct: compByRisk[k].total > 0 ? Math.round((compByRisk[k].done / compByRisk[k].total) * 100) : 0,
   }));
 
+  function buildExportPayload() {
+    return {
+      exported_at: new Date().toISOString(),
+      synthetic_only: true,
+      checkins,
+      followups,
+    };
+  }
+
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify(buildExportPayload(), null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "handoff_atlas_analytics_export.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function copyJSON() {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(buildExportPayload(), null, 2));
+      toast.success("Copied JSON to clipboard");
+    } catch {
+      toast.error("Could not copy JSON — try Export JSON instead.");
+    }
+  }
+
   function exportCSV() {
     const headers = [
       "checkin_id",
@@ -175,9 +206,17 @@ function Analytics() {
       title="Where the handoff is failing across the pathway"
       description="Cohort-level handoff-failure risk by pathway stage, completion rates across handoffs, top friction mechanisms, and simulated model calibration — for prototype research use only."
       actions={
-        <Button onClick={exportCSV} variant="outline" className="border-slate-300">
-          <Download className="h-4 w-4" /> Export CSV
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={exportCSV} variant="outline" className="border-slate-300">
+            <Download className="h-4 w-4" /> Export CSV
+          </Button>
+          <Button onClick={exportJSON} variant="outline" className="border-slate-300">
+            <Download className="h-4 w-4" /> Export JSON
+          </Button>
+          <Button onClick={copyJSON} variant="outline" className="border-slate-300">
+            <Copy className="h-4 w-4" /> Copy JSON
+          </Button>
+        </div>
       }
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-6 space-y-5">
@@ -304,14 +343,14 @@ function Analytics() {
             analysis. Psychometric validation, logistic-regression and survival baselines, Bayesian
             hierarchical modelling, SHAP explanations, and{" "}
             <span className="font-medium text-slate-600">fairness / subgroup validation</span> are
-            tracked as future work.
+            described on the Model and Research pages.
           </p>
         </Panel>
 
         <div className="grid gap-4 lg:grid-cols-2">
           <Panel
             eyebrow="Research questions"
-            title="Pre-registered targets"
+            title="Planned study questions"
             icon={<Microscope className="h-3.5 w-3.5" />}
           >
             <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-700">
@@ -328,7 +367,7 @@ function Analytics() {
           </Panel>
           <Panel
             eyebrow="Roadmap"
-            title="Future quantitative modules"
+            title="Quantitative methods roadmap"
             icon={<Beaker className="h-3.5 w-3.5" />}
           >
             <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
